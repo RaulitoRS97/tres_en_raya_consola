@@ -1,7 +1,9 @@
 package tres_en_raya_consola;
 //Importamos los siguientes paquetes:
-import java.io.IOException;
 import java.util.Scanner;
+import org.fusesource.jansi.AnsiConsole;
+import org.fusesource.jansi.AnsiMode;
+import org.fusesource.jansi.AnsiType;
 
 //Clase principal:
 public class UsoTresEnRaya {
@@ -17,6 +19,13 @@ public class UsoTresEnRaya {
 	private static final String separadorInterfaz ="──────────────────────────────────────────────────────────";
 	//Metodo principal:
 	public static void main(String[] args) {
+		//Activamos los codigos ANSI en la consola (necesario en Windows 10 y 11), y al terminar el programa la dejamos como estaba:
+		AnsiConsole.systemInstall();
+		//Si Jansi no puede cargar su parte nativa quita los colores, pero fuera de Windows no hace falta para que se vean:
+		if(AnsiConsole.out().getType() == AnsiType.Unsupported && !System.getProperty("os.name").startsWith("Windows")) {
+			AnsiConsole.out().setMode(AnsiMode.Force);
+		}
+		Runtime.getRuntime().addShutdownHook(new Thread(AnsiConsole::systemUninstall));
 		//Imprimimos la portada llamando al siguiente metodo:
 		imprimirPortada();
 		borrarConsola();
@@ -517,20 +526,9 @@ public class UsoTresEnRaya {
 			System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, ROJO_SUBRAYADO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.error"), 0));
 		}
 	}
-	//Metodo estatico encargado de borrar la consola segun el sistema operativo en el que trabaja:
+	//Metodo estatico encargado de borrar la consola con codigos ANSI, igual en todos los sistemas operativos:
 	static void borrarConsola() {
-		//Segun el sistema operativo borramos la consola de una forma u otra:
-		if(System.getProperty("os.name").toString().toUpperCase().contains("WINDOWS")) {
-			//En el caso de 'Windows' creamos un proceso anonimo que lanza 'CMD', y el comando 'CLS', es inherente a la entrada y salida del proceso principal, y se espera a que se termine para seguir el flujo del programa:
-			try {
-				new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
-			} catch (InterruptedException | IOException e) {System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, ROJO_SUBRAYADO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.borrarConsola.mensaje.error.Windows"), 0));}
-		}
-		else if(System.getProperty("os.name").toString().toUpperCase().contains("LINUX")){
-			//En el caso de 'Linux' creamos un proceso anonimo que lanza 'bash', y el comando 'clear', es inherenete a la entrada y salida del proceso principal, y se espera a que se termine para seguir el flujo del programa:
-			try {
-				new ProcessBuilder("bash", "-c", "clear").inheritIO().start().waitFor();
-			} catch (InterruptedException | IOException e) {System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, ROJO_SUBRAYADO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.borrarConsola.mensaje.error.Linux"), 0));}
-		}
+		System.out.print("\u001B[H\u001B[2J\u001B[3J");	//Cursor al inicio, borrado de la pantalla y borrado del historial.
+		System.out.flush();
 	}
 }

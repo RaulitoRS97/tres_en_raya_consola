@@ -1,0 +1,3 @@
+# Los scripts necesitan un salto de línea concreto, se descarguen donde se descarguen
+*.bat text eol=crlf
+*.command text eol=lf

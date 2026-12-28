@@ -4,8 +4,8 @@ import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 //Clase que contiene un Bundle que apunta a nuestro archivo 'messages.properties' el cual contiene los Strings externalizados de este proyecto:
 public class Messages {
-	//Definimos la ruta de nuestro archivo 'messages.properties':
-	private static final String BUNDLE_NAME = "Principal.messages";
+	//Definimos la ruta de nuestro archivo 'messages.properties', que esta en el mismo paquete que esta clase:
+	private static final String BUNDLE_NAME = Messages.class.getPackageName() + ".messages";
 	//Creamos nuestro bundle de recursos apuntando a la ruta anteriormente indicada:
 	private static final ResourceBundle RESOURCE_BUNDLE = ResourceBundle.getBundle(BUNDLE_NAME);
 	//Constructor:

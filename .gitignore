@@ -14,3 +14,7 @@ tmp/
 local.properties
 .loadpath
 .factorypath
+##############################
+## Maven
+##############################
+target/
