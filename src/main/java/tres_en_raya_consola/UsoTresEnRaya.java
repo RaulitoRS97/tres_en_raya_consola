@@ -9,9 +9,10 @@ import org.fusesource.jansi.AnsiType;
 //Clase principal:
 public class UsoTresEnRaya {
 	//Codigos de escape ANSI que representan diferentes colores, destacar que cada codigo tiene delante el codigo de reinicio '\u0001B[0m':
-	protected static final String ROJO_BRILLANTE="\u001B[0m\033[0;91m", ROJO_SUBRAYADO_BRILLANTE="\u001B[0m\033[4;91m", VERDE_BRILLANTE="\u001B[0m\033[1;32m", 
-								CYAN_BRILLANTE="\u001B[0m\033[0;96m", BLANCO="\u001B[0m\033[37m", BLANCO_BRILLANTE="\u001B[0m\033[1;37m",
-								NEGRO_BRILLANTE="\u001B[0m\033[1;30m", AMARILLO_BRILLANTE="\u001B[0m\033[0;93m";
+	//Se usan tonos que se leen tanto en fondo oscuro como en fondo claro. Los dos blancos son en realidad el color de texto de la propia consola (39):
+	protected static final String ROJO_BRILLANTE="\u001B[0m\033[0;91m", ROJO_SUBRAYADO_BRILLANTE="\u001B[0m\033[4;91m", VERDE_BRILLANTE="\u001B[0m\033[0;32m",
+								CYAN_BRILLANTE="\u001B[0m\033[0;36m", BLANCO="\u001B[0m\033[39m", BLANCO_BRILLANTE="\u001B[0m\033[1;39m",
+								NEGRO_BRILLANTE="\u001B[0m\033[0;90m", AMARILLO_BRILLANTE="\u001B[0m\033[0;33m";
 	//String para parametrizar el idioma de los textos externalizados (por defecto es español):
 	private static String idioma="ES.";
 	//Tablero del juego:

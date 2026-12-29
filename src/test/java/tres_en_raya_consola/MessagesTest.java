@@ -24,6 +24,22 @@ class MessagesTest {
 		assertEquals(Set.of(), conIA);
 	}
 
+	//El fichero esta en ISO-8859-1. Al guardarlo con otra codificacion, las tildes se pueden convertir en otros caracteres o en interrogaciones:
+	@Test
+	void lasTildesNoEstanEstropeadas() {
+		Set<String> estropeados = new TreeSet<>(TEXTOS.keySet());
+		estropeados.removeIf(clave -> TEXTOS.getString(clave).matches("[ -~¡¿áéíóúüñÁÉÍÓÚÜÑ─-█]*") && !TEXTOS.getString(clave).matches(".*\\w\\?\\w.*"));
+		assertEquals(Set.of(), estropeados);
+	}
+
+	//La interfaz tiene 58 de ancho, y los textos llevan un espacio delante:
+	@Test
+	void todosLosTextosCabenEnLaInterfaz() {
+		Set<String> largos = new TreeSet<>(TEXTOS.keySet());
+		largos.removeIf(clave -> TEXTOS.getString(clave).length() <= 57);
+		assertEquals(Set.of(), largos);
+	}
+
 	//Devuelve las claves de un idioma, sin el prefijo del idioma:
 	private static Set<String> clavesDe(String idioma) {
 		Set<String> claves = new TreeSet<>();

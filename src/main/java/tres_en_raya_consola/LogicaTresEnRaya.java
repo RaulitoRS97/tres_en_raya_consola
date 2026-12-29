@@ -361,8 +361,8 @@ public class LogicaTresEnRaya {
 	public void getDibujaTablero(String separadorInterfaz, String idioma) {
 		//Strings para guardar el texto procesado a mostrar e imprimirlo del tiron y asi que no se vea el cursor moverse como locooo:
 		String cuerpo = "";
-		//Codigos de escape ANSI que representan diferentes colores, destacar que cada codigo tiene delante el codigo de reinicio '\u0001B[0m':
-		final String ROJO_BRILLANTE="\u001B[0m\033[0;91m", VERDE_BRILLANTE="\u001B[0m\033[1;32m", CYAN_BRILLANTE="\u001B[0m\033[0;96m", BLANCO="\u001B[0m\033[37m", NEGRO_BRILLANTE="\u001B[0m\033[1;30m", AMARILLO_BRILLANTE="\u001B[0m\033[0;93m";
+		//Colores que se van a usar, tienen que ser los mismos que descuenta 'calcularMensajesInterfaz' para que cuadre la interfaz:
+		final String ROJO_BRILLANTE=UsoTresEnRaya.ROJO_BRILLANTE, VERDE_BRILLANTE=UsoTresEnRaya.VERDE_BRILLANTE, CYAN_BRILLANTE=UsoTresEnRaya.CYAN_BRILLANTE, BLANCO=UsoTresEnRaya.BLANCO, NEGRO_BRILLANTE=UsoTresEnRaya.NEGRO_BRILLANTE, AMARILLO_BRILLANTE=UsoTresEnRaya.AMARILLO_BRILLANTE;
 		//Variables contadores:
 		int i, j;
 		//Variables que contendran las posiciones de las fichas del jugador que gana la partida:

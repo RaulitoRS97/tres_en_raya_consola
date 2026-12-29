@@ -3,6 +3,8 @@ package tres_en_raya_consola;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +12,8 @@ import java.util.Set;
 import java.util.TreeSet;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.ResourceLock;
+import org.junit.jupiter.api.parallel.Resources;
 
 //Comprueba que la IA es invencible recorriendo todas las partidas posibles contra ella.
 //Una partida es la lista de casillas (1-9) en el orden en que se juegan. Las X (jugador 1) empiezan siempre:
@@ -42,6 +46,47 @@ class LogicaTresEnRayaTest {
 			atributo.setAccessible(true);
 			assertArrayEquals(new Object[] {atributo.get(nuevo)}, new Object[] {atributo.get(reiniciado)}, atributo.getName());
 		}
+	}
+
+	//Los codigos de color no ocupan sitio en la pantalla, asi que no deben contar al calcular los espacios:
+	@Test
+	void losColoresNoDescuadranLaInterfaz() {
+		for(String color : List.of(UsoTresEnRaya.ROJO_BRILLANTE, UsoTresEnRaya.ROJO_SUBRAYADO_BRILLANTE, UsoTresEnRaya.VERDE_BRILLANTE, UsoTresEnRaya.CYAN_BRILLANTE,
+				UsoTresEnRaya.BLANCO, UsoTresEnRaya.BLANCO_BRILLANTE, UsoTresEnRaya.NEGRO_BRILLANTE, UsoTresEnRaya.AMARILLO_BRILLANTE)) {
+			String linea = LogicaTresEnRaya.calcularMensajesInterfaz("──────────", color + "texto", 0);
+			assertEquals("│ texto    │", quitarColores(linea));
+		}
+	}
+
+	//Dibuja el tablero tras cada movimiento de dos partidas, una que ganan las X y otra que ganan las O:
+	@Test
+	@ResourceLock(Resources.SYSTEM_OUT)
+	void elTableroQuedaCuadradoConTodasLasFichas() throws Exception {
+		ByteArrayOutputStream pantalla = new ByteArrayOutputStream();
+		PrintStream consola = System.out;
+		System.setOut(new PrintStream(pantalla, true, "UTF-8"));
+		try {
+			for(String idioma : List.of("ES.", "EN.")) {
+				for(List<Integer> partida : List.of(List.of(1, 4, 2, 5, 3), List.of(1, 4, 2, 5, 9, 6))) {
+					LogicaTresEnRaya juego = new LogicaTresEnRaya();
+					juego.getDibujaTablero("─".repeat(58), idioma);
+					for(int i = 0 ; i < partida.size() ; i++) {
+						juego.setMueveJugador(partida.get(i), turnoDe(partida.subList(0, i)));
+						juego.getDibujaTablero("─".repeat(58), idioma);
+					}
+				}
+			}
+		} finally {System.setOut(consola);}
+		//De cada linea se dejan solo los bordes. Unas tienen los de la interfaz, y otras ademas los de las casillas:
+		Set<String> bordes = new TreeSet<>();
+		for(String linea : quitarColores(pantalla.toString("UTF-8")).split("\\R")) {
+			bordes.add(linea.replaceAll("[┌┬┐├┼┤└┴┘]", "│").replaceAll("[^│]", " "));
+		}
+		assertEquals(Set.of("│                                                          │", "│         │            │            │            │         │"), bordes);
+	}
+
+	private static String quitarColores(String texto) {
+		return texto.replaceAll("\u001B\\[[0-9;]*m", "");
 	}
 
 	private static List<List<Integer>> partidasQuePierdeLaIa(int ia) {
