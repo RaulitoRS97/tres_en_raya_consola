@@ -412,150 +412,48 @@ public class UsoTresEnRaya {
 	}
 	//Metodo estatico encargado de imprimir una portada al iniciar el programa con una animacion:
 	static void imprimirPortada() {
-		//Strings para guardar el texto procesado a mostrar e imprimirlo del tiron y asi que no se vea el cursor moverse como locooo:
-		String estado1 = "", estado2 = "", estado3 = "", estado4 = "", estado5 = "";
-		//Calculamos las partes a imprimir:
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.version")+AMARILLO_BRILLANTE+VERSION, 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.1"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.2"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.3"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.4"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.5"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.6"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.7"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.8"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.9"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.10"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.11"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.12"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.13"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.14"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.15"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.16"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.17"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.18"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.1.19"), 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, "", 1)+"\r\n";
-		estado1+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.1")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.3")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.4"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.version")+AMARILLO_BRILLANTE+VERSION, 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.1"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.2"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.3.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.3.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.3.3"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.4.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.4.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.4.3"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.5.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.5.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.5.3"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.6"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.7"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.8"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.9"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.10"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.11"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.12"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.13"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.14"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.15"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.16"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.17"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.18"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.2.19"), 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, "", 1)+"\r\n";
-		estado2+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.1")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.3")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.4"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.version")+AMARILLO_BRILLANTE+VERSION, 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.1"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.2"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.3.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.3.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.3.3"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.4.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.4.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.4.3"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.5.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.5.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.5.3"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.6"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.7"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.8"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.9.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.9.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.9.3"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.10.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.10.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.10.3"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.11.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.11.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.11.3"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.12"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.13"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.14"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.15"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.16"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.17"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.18"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.3.19"), 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, "", 1)+"\r\n";
-		estado3+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.1")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.3")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.4"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.version")+AMARILLO_BRILLANTE+VERSION, 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.1"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.2"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.3.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.3.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.3.3"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.4.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.4.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.4.3"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.5.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.5.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.5.3"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.6"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.7"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.8"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.9.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.9.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.9.3"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.10.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.10.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.10.3"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.11.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.11.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.11.3"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.12"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.13"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.14"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.15.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.15.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.15.3"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.16.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.16.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.16.3"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.17.1")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.17.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.17.3"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.18"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.19"), 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, "", 1)+"\r\n";
-		estado4+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.1")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.3")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.4"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.version")+AMARILLO_BRILLANTE+VERSION, 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.1"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.2"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.3.1")+VERDE_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.3.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.3.3"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.4.1")+VERDE_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.4.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.4.3"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.5.1")+VERDE_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.5.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.5.3"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.6"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.7"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.8"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.9.1")+VERDE_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.9.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.9.3"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.10.1")+VERDE_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.10.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.10.3"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.11.1")+VERDE_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.11.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.11.3"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.12"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.13"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.14"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.15.1")+VERDE_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.15.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.15.3"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.16.1")+VERDE_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.16.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.16.3"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.17.1")+VERDE_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.17.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.17.3"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.18"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.dibujo.4.19"), 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, "", 1)+"\r\n";
-		estado5+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.1")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.2")+BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.3")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.4"), 1)+"\r\n";
+		//Calculamos todos los estados antes de empezar, para que la consola no se quede en blanco entre uno y otro.
+		//Las X van apareciendo una a una en diagonal, y al final se muestran como la jugada ganadora:
+		String[] estados = {calcularPortada(0, CYAN_BRILLANTE), calcularPortada(1, CYAN_BRILLANTE), calcularPortada(2, CYAN_BRILLANTE),
+							calcularPortada(3, CYAN_BRILLANTE), calcularPortada(3, VERDE_BRILLANTE)};
 		int tiempoAnimacion=225;
 		//Imprimimos la animacion, y controlamos con 'try/catch' la excepcion 'InterruptedException':
 		try {
-			//Mostramos el tablero por pantalla
-			System.out.println(NEGRO_BRILLANTE+"┌"+separadorInterfaz+"┐");
-			System.out.print(estado1);
-			System.out.println("└"+separadorInterfaz+"┘");
-			Thread.sleep(tiempoAnimacion);borrarConsola();
-			//Mostramos el tablero por pantalla
-			System.out.println(NEGRO_BRILLANTE+"┌"+separadorInterfaz+"┐");
-			System.out.print(estado2);
-			System.out.println("└"+separadorInterfaz+"┘");
-			Thread.sleep(tiempoAnimacion);borrarConsola();
-			//Mostramos el tablero por pantalla
-			System.out.println(NEGRO_BRILLANTE+"┌"+separadorInterfaz+"┐");
-			System.out.print(estado3);
-			System.out.println("└"+separadorInterfaz+"┘");
-			Thread.sleep(tiempoAnimacion);borrarConsola();
-			//Mostramos el tablero por pantalla
-			System.out.println(NEGRO_BRILLANTE+"┌"+separadorInterfaz+"┐");
-			System.out.print(estado4);
-			System.out.println("└"+separadorInterfaz+"┘");
-			Thread.sleep(tiempoAnimacion);borrarConsola();
-			//Mostramos el tablero por pantalla
-			System.out.println(NEGRO_BRILLANTE+"┌"+separadorInterfaz+"┐");
-			System.out.print(estado5);
-			System.out.println("└"+separadorInterfaz+"┘");
+			for(int i = 0 ; i < 4 ; i++) {
+				System.out.print(estados[i]);
+				Thread.sleep(tiempoAnimacion);borrarConsola();
+			}
+			System.out.print(estados[4]);
 			Thread.sleep(tiempoAnimacion*2);
 		}catch (Exception e) {
 			System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, ROJO_SUBRAYADO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.error"), 0));
 		}
+	}
+	//Metodo estatico que calcula y devuelve la portada entera, para imprimirla del tiron y asi que no se vea el cursor moverse como locooo:
+	//Recibe cuantas X hay que dibujar en la diagonal del tablero, y el color de las X.
+	static String calcularPortada(int fichas, String color) {
+		String portada = NEGRO_BRILLANTE+"┌"+separadorInterfaz+"┐\r\n";
+		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.version")+AMARILLO_BRILLANTE+VERSION, 1)+"\r\n";
+		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.BORDE_SUPERIOR, 1)+"\r\n";
+		for(int fila = 0 ; fila < 3 ; fila++) {
+			portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.LINEA_VACIA, 1)+"\r\n";
+			for(int linea = 0 ; linea < 3 ; linea++) {
+				String casillas = BLANCO+Dibujos.SEPARADOR_IZQUIERDO;
+				for(int columna = 0 ; columna < 3 ; columna++) {
+					if(columna == fila && fila < fichas) {casillas+=color+Dibujos.FICHA_X[linea]+BLANCO;}
+					else {casillas+=Dibujos.SIN_FICHA;}
+					if(columna < 2) {casillas+=Dibujos.SEPARADOR_CENTRAL;}
+					else {casillas+=Dibujos.SEPARADOR_DERECHO;}
+				}
+				portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, casillas, 1)+"\r\n";
+			}
+			portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.LINEA_VACIA, 1)+"\r\n";
+			if(fila < 2) {portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.BORDE_MEDIO, 1)+"\r\n";}
+		}
+		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.BORDE_INFERIOR, 1)+"\r\n";
+		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, "", 1)+"\r\n";
+		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.1")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.2")+BLANCO+"   │   "+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.3"), 1)+"\r\n";
+		return portada+"└"+separadorInterfaz+"┘\r\n";
 	}
 	//Metodo estatico encargado de borrar la consola con codigos ANSI, igual en todos los sistemas operativos:
 	static void borrarConsola() {

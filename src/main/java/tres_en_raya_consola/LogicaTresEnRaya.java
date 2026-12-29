@@ -1,7 +1,5 @@
 package tres_en_raya_consola;
 
-import org.apache.commons.lang3.StringUtils;
-
 //Clase que contiene toda la logica del juego, como las comprobaciones, los pasos a realizar por la IA ...:
 public class LogicaTresEnRaya {
 	//Atributos privados para la clase:
@@ -361,18 +359,18 @@ public class LogicaTresEnRaya {
 	public void getDibujaTablero(String separadorInterfaz, String idioma) {
 		//Strings para guardar el texto procesado a mostrar e imprimirlo del tiron y asi que no se vea el cursor moverse como locooo:
 		String cuerpo = "";
-		//Colores que se van a usar, tienen que ser los mismos que descuenta 'calcularMensajesInterfaz' para que cuadre la interfaz:
+		//Colores que se van a usar:
 		final String ROJO_BRILLANTE=UsoTresEnRaya.ROJO_BRILLANTE, VERDE_BRILLANTE=UsoTresEnRaya.VERDE_BRILLANTE, CYAN_BRILLANTE=UsoTresEnRaya.CYAN_BRILLANTE, BLANCO=UsoTresEnRaya.BLANCO, NEGRO_BRILLANTE=UsoTresEnRaya.NEGRO_BRILLANTE, AMARILLO_BRILLANTE=UsoTresEnRaya.AMARILLO_BRILLANTE;
 		//Variables contadores:
 		int i, j;
 		//Variables que contendran las posiciones de las fichas del jugador que gana la partida:
 		int pos1 = 0, pos2 = 0, pos3 = 0;
 		//Definimos diferentes Arrays de String para dar forma a las figuras del juego:
-		String[] jugadorXGanador = {VERDE_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.o.1"),VERDE_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.x.1"),VERDE_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.o.1")};
-		String[] jugadorOGanador = {VERDE_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.o.2"),VERDE_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.x.2"),VERDE_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.o.2")};
-		String[] jugadorX = {CYAN_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.o.1"),CYAN_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.x.1"),CYAN_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.o.1")};
-		String[] jugadorO = {ROJO_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.o.2"),ROJO_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.x.2"),ROJO_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.forma.o.2")};
-		String[] vacio = {"          ","          ","          "};
+		String[] jugadorXGanador = {VERDE_BRILLANTE+Dibujos.FICHA_X[0], VERDE_BRILLANTE+Dibujos.FICHA_X[1], VERDE_BRILLANTE+Dibujos.FICHA_X[2]};
+		String[] jugadorOGanador = {VERDE_BRILLANTE+Dibujos.FICHA_O[0], VERDE_BRILLANTE+Dibujos.FICHA_O[1], VERDE_BRILLANTE+Dibujos.FICHA_O[2]};
+		String[] jugadorX = {CYAN_BRILLANTE+Dibujos.FICHA_X[0], CYAN_BRILLANTE+Dibujos.FICHA_X[1], CYAN_BRILLANTE+Dibujos.FICHA_X[2]};
+		String[] jugadorO = {ROJO_BRILLANTE+Dibujos.FICHA_O[0], ROJO_BRILLANTE+Dibujos.FICHA_O[1], ROJO_BRILLANTE+Dibujos.FICHA_O[2]};
+		String[] vacio = {Dibujos.SIN_FICHA, Dibujos.SIN_FICHA, Dibujos.SIN_FICHA};
 		String aux = "";
 		//Almacenamos las posiciones de las fichas del jugador que gana la partida para poder imprimir la combinacion ganadora:
 		if(getGanaJugador(1)) {
@@ -397,20 +395,20 @@ public class LogicaTresEnRaya {
 		}
 		//Procesamos el tablero:
 		cuerpo+=calcularMensajesInterfaz(separadorInterfaz, AMARILLO_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.mensaje.tablero"), 1)+"\r\n";
-		cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.inicio"), 1)+"\r\n";
-		cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.vacio"), 1)+"\r\n";
+		cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.BORDE_SUPERIOR, 1)+"\r\n";
+		cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.LINEA_VACIA, 1)+"\r\n";
 		//Bucle for encargado de procesar parte del tablero, segun la informacion contenida actual:
 		for(i = 0, j = 0 ; i < 9 ; i++) {
 			if(i == 0 || i == 3 || i == 6) {
-				aux += BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.separador.lateralIzquierdo");			//Procesamiento de los separadores laterales izquierdos de las casillas.
+				aux += BLANCO+Dibujos.SEPARADOR_IZQUIERDO;			//Procesamiento de los separadores laterales izquierdos de las casillas.
 			}
 			if(tablero[i] == 0) {
 				aux += vacio[j];			//Si la casilla esta vacia, se procesa la figura vacia.
 				if(i == 2 || i == 5 || i == 8) {
-					aux += BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.separador.lateralDerecho");		//Procesamiento de los separadores laterales derechos de las casillas.
+					aux += BLANCO+Dibujos.SEPARADOR_DERECHO;		//Procesamiento de los separadores laterales derechos de las casillas.
 				}
 				else {
-					aux += BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.separador.central");	//Procesamiento de los separadores centrales de las casillas.
+					aux += BLANCO+Dibujos.SEPARADOR_CENTRAL;	//Procesamiento de los separadores centrales de las casillas.
 				}
 			}
 			else if(tablero[i] == 1) {		//Si la casilla contiene una X, se procesa su figura, dependiendo de si ha ganado o no se utiliza una u otra.
@@ -421,10 +419,10 @@ public class LogicaTresEnRaya {
 					aux += jugadorX[j];
 				}
 				if(i == 2 || i == 5 || i == 8) {
-					aux += BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.separador.lateralDerecho");		//Procesamiento de los separadores laterales derechos de las casillas.
+					aux += BLANCO+Dibujos.SEPARADOR_DERECHO;		//Procesamiento de los separadores laterales derechos de las casillas.
 				}
 				else {
-					aux += BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.separador.central");	//Procesamiento de los separadores centrales de las casillas.
+					aux += BLANCO+Dibujos.SEPARADOR_CENTRAL;	//Procesamiento de los separadores centrales de las casillas.
 				}
 			}
 			else if(tablero[i] == 2){		//Si la casilla contiene una O, se procesa su figura, dependiendo de si ha ganado o no se utiliza una u otra.
@@ -435,10 +433,10 @@ public class LogicaTresEnRaya {
 					aux += jugadorO[j];
 				}
 				if(i == 2 || i == 5 || i == 8) {
-					aux += BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.separador.lateralDerecho");		//Procesamiento de los separadores laterales derechos de las casillas.
+					aux += BLANCO+Dibujos.SEPARADOR_DERECHO;		//Procesamiento de los separadores laterales derechos de las casillas.
 				}
 				else {
-					aux += BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.separador.central");	//Procesamiento de los separadores centrales de las casillas.
+					aux += BLANCO+Dibujos.SEPARADOR_CENTRAL;	//Procesamiento de los separadores centrales de las casillas.
 				}
 			}
 			if(i == 2 || i == 5 || i == 8) {	//Cuando se tenga esa linea concatenada la pasamos a procesar:
@@ -453,15 +451,15 @@ public class LogicaTresEnRaya {
 				}
 				//Si es la ultima linea antes de la siguiente casilla, se muestra en pequeño los numeros que hacen referencia a esa casilla:
 				else {
-					cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.datos.1") +AMARILLO_BRILLANTE+(i-1) + Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.datos.2")+BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.datos.3") +AMARILLO_BRILLANTE+ (i) + Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.datos.4")+BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.datos.5") +AMARILLO_BRILLANTE+(i+1) + Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.datos.6")+BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.datos.7"), 1)+"\r\n";
+					cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.SEPARADOR_NUMERO+AMARILLO_BRILLANTE+(i-1)+" "+BLANCO+Dibujos.SEPARADOR_NUMERO+AMARILLO_BRILLANTE+i+" "+BLANCO+Dibujos.SEPARADOR_NUMERO+AMARILLO_BRILLANTE+(i+1)+" "+BLANCO+"│", 1)+"\r\n";
 					//Si no es la ultima linea divisoria se procesa la siguiente estructura:
 					if(i < 8) {
-						cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.medio"), 1)+"\r\n";
-						cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.vacio"), 1)+"\r\n";
+						cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.BORDE_MEDIO, 1)+"\r\n";
+						cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.LINEA_VACIA, 1)+"\r\n";
 					}
 					//Si es la ultima linea divisoria se procesa la siguiente estructura:
 					else {
-						cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.fin"), 1)+"\r\n";
+						cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.BORDE_INFERIOR, 1)+"\r\n";
 						cuerpo+=calcularMensajesInterfaz(separadorInterfaz, AMARILLO_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.mensaje.turno")+turno, 1)+"\r\n";
 					}
 					//Reiniciamos valores:
@@ -483,26 +481,9 @@ public class LogicaTresEnRaya {
 	//Metodo estatico encargado de calcular y retornar los mensajes calculando el numero de espacios en blanco a dejar para que cuadre con el separador de interfaz:
 	//Recibe un separador de interfaz, y el mensaje al cual dar formato para imprimir, y un entero que indica el tipo de estilo a pintar el texto [0 - Alineado a la izquierda][1 - Alineado en el centro]
 	static String calcularMensajesInterfaz(String separadorInterfaz, String mensajeAimprimir, int estilo) {
-		int dimension = mensajeAimprimir.length()-1; //Variable que contendra los espacios a imprimir segun el separador y demas medidas.
+		//Variable que contendra los espacios a imprimir segun el separador y demas medidas, sin contar lo que ocupen los codigos de color del mensaje:
+		int dimension = mensajeAimprimir.replaceAll("\u001B\\[[0-9;]*m", "").length()-1;
 		String mensajeFinal="";		 //Variable que contendra el mensaje final con el formato adecuado para devolver.
-		int contColores=0;							 //Variable que cuenta las ocurrencias de cada color en el mensaje.
-		//Comprobamos si el mensaje recibido tiene colores, y si es asi le quitamos a la cuenta de dimension lo que ocupen esos colores dentro del mensaje:
-		contColores = StringUtils.countMatches(mensajeAimprimir, UsoTresEnRaya.ROJO_BRILLANTE);
-        dimension-=UsoTresEnRaya.ROJO_BRILLANTE.length()*contColores;
-        contColores = StringUtils.countMatches(mensajeAimprimir, UsoTresEnRaya.ROJO_SUBRAYADO_BRILLANTE);
-        dimension-=UsoTresEnRaya.ROJO_SUBRAYADO_BRILLANTE.length()*contColores;
-        contColores = StringUtils.countMatches(mensajeAimprimir, UsoTresEnRaya.VERDE_BRILLANTE);
-        dimension-=UsoTresEnRaya.VERDE_BRILLANTE.length()*contColores;
-        contColores = StringUtils.countMatches(mensajeAimprimir, UsoTresEnRaya.CYAN_BRILLANTE);
-        dimension-=UsoTresEnRaya.CYAN_BRILLANTE.length()*contColores;
-        contColores = StringUtils.countMatches(mensajeAimprimir, UsoTresEnRaya.BLANCO_BRILLANTE);
-        dimension-=UsoTresEnRaya.BLANCO_BRILLANTE.length()*contColores;
-        contColores = StringUtils.countMatches(mensajeAimprimir, UsoTresEnRaya.NEGRO_BRILLANTE);
-        dimension-=UsoTresEnRaya.NEGRO_BRILLANTE.length()*contColores;
-        contColores = StringUtils.countMatches(mensajeAimprimir, UsoTresEnRaya.AMARILLO_BRILLANTE);
-        dimension-=UsoTresEnRaya.AMARILLO_BRILLANTE.length()*contColores;
-        contColores = StringUtils.countMatches(mensajeAimprimir, UsoTresEnRaya.BLANCO);
-	    dimension-=UsoTresEnRaya.BLANCO.length()*contColores;
 		//Se resta a separador interfaz lo que ocupa el mensaje una vez limpiado de colores:
 		dimension=separadorInterfaz.length()-dimension;
 		//Agregamos la pieza inicial:

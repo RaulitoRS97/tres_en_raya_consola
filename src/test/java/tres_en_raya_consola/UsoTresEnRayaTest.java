@@ -2,7 +2,9 @@ package tres_en_raya_consola;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
+import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -13,6 +15,8 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.ResourceLock;
+import org.junit.jupiter.api.parallel.Resources;
 
 //Arranca el juego de verdad en otro proceso, escribe por teclado y comprueba lo que muestra:
 class UsoTresEnRayaTest {
@@ -79,6 +83,56 @@ class UsoTresEnRayaTest {
 		String version = buscar("(?<=<artifactId>tres-en-raya-consola</artifactId>\\s{1,9}<version>)[^<]+", Files.readString(Path.of("pom.xml"))).get(0);
 		//La portada se dibuja 5 veces. La tilde de 'Versión' puede ocupar mas de un caracter, segun la codificacion. Los colores pueden salir o no:
 		assertEquals(Collections.nCopies(5, version), buscar("(?<=Versi.{1,3}n: )\\S+", ejecutar("0\n").replaceAll("\u001B\\[[0-9;]*m", "")));
+	}
+
+	@Test
+	void laPortadaDibujaLasXEnDiagonal() {
+		List<String> portada = List.of(UsoTresEnRaya.calcularPortada(2, UsoTresEnRaya.CYAN_BRILLANTE).replaceAll("\u001B\\[[0-9;]*m", "").split("\r\n"));
+		//Las dos primeras lineas son el borde y la version:
+		assertEquals(List.of(
+				"│         ┌────────────┬────────────┬────────────┐         │",
+				"│         │            │            │            │         │",
+				"│         │   ██  ██   │            │            │         │",
+				"│         │     ██     │            │            │         │",
+				"│         │   ██  ██   │            │            │         │",
+				"│         │            │            │            │         │",
+				"│         ├────────────┼────────────┼────────────┤         │",
+				"│         │            │            │            │         │",
+				"│         │            │   ██  ██   │            │         │",
+				"│         │            │     ██     │            │         │",
+				"│         │            │   ██  ██   │            │         │",
+				"│         │            │            │            │         │",
+				"│         ├────────────┼────────────┼────────────┤         │",
+				"│         │            │            │            │         │",
+				"│         │            │            │            │         │",
+				"│         │            │            │            │         │",
+				"│         │            │            │            │         │",
+				"│         │            │            │            │         │",
+				"│         └────────────┴────────────┴────────────┘         │",
+				"│                                                          │",
+				"│  Autor: Raul Ramos Serrano   │   github.com/RaulitoRS97  │",
+				"└──────────────────────────────────────────────────────────┘"), portada.subList(2, portada.size()));
+	}
+
+	@Test
+	@ResourceLock(Resources.SYSTEM_OUT)
+	void lasXDeLaPortadaSalenUnaAUnaYAlFinalEnVerde() throws Exception {
+		ByteArrayOutputStream pantalla = new ByteArrayOutputStream();
+		PrintStream consola = System.out;
+		System.setOut(new PrintStream(pantalla, true, "UTF-8"));
+		try {
+			UsoTresEnRaya.imprimirPortada();
+		} finally {System.setOut(consola);}
+		//De cada X se busca la linea del centro, que solo tiene un bloque, seguida del color de los bordes. La consola se borra entre un paso y el siguiente:
+		List<List<Integer>> pasos = new ArrayList<>();
+		for(String paso : pantalla.toString("UTF-8").split(Pattern.quote("\u001B[H\u001B[2J\u001B[3J"))) {
+			List<Integer> cianYVerde = new ArrayList<>();
+			for(String color : List.of(UsoTresEnRaya.CYAN_BRILLANTE, UsoTresEnRaya.VERDE_BRILLANTE)) {
+				cianYVerde.add(buscar(Pattern.quote(color) + " *██ *" + Pattern.quote(UsoTresEnRaya.BLANCO), paso).size());
+			}
+			pasos.add(cianYVerde);
+		}
+		assertEquals(List.of(List.of(0, 0), List.of(1, 0), List.of(2, 0), List.of(3, 0), List.of(0, 3)), pasos);
 	}
 
 	//Escribe las entradas, sale por el menu y devuelve los textos que dependen del idioma en el orden en que aparecen por primera vez.

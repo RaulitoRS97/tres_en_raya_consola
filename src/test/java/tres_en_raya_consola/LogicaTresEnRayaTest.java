@@ -8,8 +8,11 @@ import java.io.PrintStream;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.ResourceLock;
@@ -83,6 +86,66 @@ class LogicaTresEnRayaTest {
 			bordes.add(linea.replaceAll("[┌┬┐├┼┤└┴┘]", "│").replaceAll("[^│]", " "));
 		}
 		assertEquals(Set.of("│                                                          │", "│         │            │            │            │         │"), bordes);
+	}
+
+	//Las X ganan en diagonal y les sobra una ficha:
+	@Test
+	@ResourceLock(Resources.SYSTEM_OUT)
+	void elTableroDibujaCadaFichaEnSuCasillaYConSuColor() throws Exception {
+		assertEquals(List.of(
+				"│         ┌────────────┬────────────┬────────────┐         │",
+				"│         │            │            │            │         │",
+				"│         │   vv  vv   │   cc  cc   │   rrrrrr   │         │",
+				"│         │     vv     │     cc     │   rr  rr   │         │",
+				"│         │   vv  vv   │   cc  cc   │   rrrrrr   │         │",
+				"│         │          1 │          2 │          3 │         │",
+				"│         ├────────────┼────────────┼────────────┤         │",
+				"│         │            │            │            │         │",
+				"│         │   rrrrrr   │   vv  vv   │            │         │",
+				"│         │   rr  rr   │     vv     │            │         │",
+				"│         │   rrrrrr   │   vv  vv   │            │         │",
+				"│         │          4 │          5 │          6 │         │",
+				"│         ├────────────┼────────────┼────────────┤         │",
+				"│         │            │            │            │         │",
+				"│         │   rrrrrr   │            │   vv  vv   │         │",
+				"│         │   rr  rr   │            │     vv     │         │",
+				"│         │   rrrrrr   │            │   vv  vv   │         │",
+				"│         │          7 │          8 │          9 │         │",
+				"│         └────────────┴────────────┴────────────┘         │"), dibujar(List.of(2, 3, 1, 4, 5, 7, 9)));
+	}
+
+	//Las O ganan en la otra diagonal y tambien les sobra una ficha. Aqui bastan las lineas que tienen fichas:
+	@Test
+	@ResourceLock(Resources.SYSTEM_OUT)
+	void lasFichasGanadorasDeLasOTambienSalenEnVerde() throws Exception {
+		assertEquals(List.of(
+				"│         │   cc  cc   │   cc  cc   │   vvvvvv   │         │",
+				"│         │     cc     │     cc     │   vv  vv   │         │",
+				"│         │   cc  cc   │   cc  cc   │   vvvvvv   │         │",
+				"│         │   rrrrrr   │   vvvvvv   │   cc  cc   │         │",
+				"│         │   rr  rr   │   vv  vv   │     cc     │         │",
+				"│         │   rrrrrr   │   vvvvvv   │   cc  cc   │         │",
+				"│         │   vvvvvv   │   cc  cc   │            │         │",
+				"│         │   vv  vv   │     cc     │            │         │",
+				"│         │   vvvvvv   │   cc  cc   │            │         │"), dibujar(List.of(1, 4, 2, 3, 6, 5, 8, 7)).stream().filter(linea -> linea.matches(".*[crv].*")).collect(Collectors.toList()));
+	}
+
+	//Juega la partida y devuelve las 19 lineas del tablero final, sin el borde, el titulo ni el turno.
+	//Las fichas salen con la inicial de su color, 'c' de cian, 'r' de rojo y 'v' de verde, y los bordes tambien si se colorean por error:
+	private static List<String> dibujar(List<Integer> partida) throws Exception {
+		LogicaTresEnRaya juego = new LogicaTresEnRaya();
+		for(int i = 0 ; i < partida.size() ; i++) {juego.setMueveJugador(partida.get(i), turnoDe(partida.subList(0, i)));}
+		ByteArrayOutputStream pantalla = new ByteArrayOutputStream();
+		PrintStream consola = System.out;
+		System.setOut(new PrintStream(pantalla, true, "UTF-8"));
+		try {
+			juego.getDibujaTablero("─".repeat(58), "ES.");
+		} finally {System.setOut(consola);}
+		String tablero = pantalla.toString("UTF-8");
+		for(Map.Entry<String, String> color : Map.of(UsoTresEnRaya.CYAN_BRILLANTE, "c", UsoTresEnRaya.ROJO_BRILLANTE, "r", UsoTresEnRaya.VERDE_BRILLANTE, "v").entrySet()) {
+			tablero = Pattern.compile(Pattern.quote(color.getKey()) + "[^\u001B]*").matcher(tablero).replaceAll(trozo -> trozo.group().replaceAll("[█│]", color.getValue()));
+		}
+		return List.of(quitarColores(tablero).split("\\R")).subList(2, 21);
 	}
 
 	private static String quitarColores(String texto) {

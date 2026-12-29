@@ -2,9 +2,13 @@ package tres_en_raya_consola;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 
@@ -15,6 +19,17 @@ class MessagesTest {
 	@Test
 	void losDosIdiomasTienenLasMismasClaves() {
 		assertEquals(clavesDe("ES."), clavesDe("EN."));
+	}
+
+	//En el codigo las claves estan escritas enteras, sin el prefijo del idioma. No debe faltar ninguna, ni sobrar:
+	@Test
+	void lasClavesDelFicheroSonLasQueUsaElCodigo() throws Exception {
+		Set<String> usadas = new TreeSet<>();
+		for(String clase : List.of("UsoTresEnRaya", "LogicaTresEnRaya")) {
+			String codigo = Files.readString(Path.of("src/main/java/tres_en_raya_consola/" + clase + ".java"));
+			Pattern.compile("\"(" + clase + "\\.consola\\.[^\"]+)\"").matcher(codigo).results().forEach(clave -> usadas.add(clave.group(1)));
+		}
+		assertEquals(usadas, clavesDe("ES."));
 	}
 
 	@Test
@@ -28,7 +43,7 @@ class MessagesTest {
 	@Test
 	void lasTildesNoEstanEstropeadas() {
 		Set<String> estropeados = new TreeSet<>(TEXTOS.keySet());
-		estropeados.removeIf(clave -> TEXTOS.getString(clave).matches("[ -~¡¿áéíóúüñÁÉÍÓÚÜÑ─-█]*") && !TEXTOS.getString(clave).matches(".*\\w\\?\\w.*"));
+		estropeados.removeIf(clave -> TEXTOS.getString(clave).matches("[ -~¡¿áéíóúüñÁÉÍÓÚÜÑ]*") && !TEXTOS.getString(clave).matches(".*\\w\\?\\w.*"));
 		assertEquals(Set.of(), estropeados);
 	}
 
