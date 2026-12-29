@@ -2,6 +2,8 @@
 Clásico Juego del *Tres En Raya*.
 # Funcionamiento
 El juego se lleva a cabo por **consola**, el usuario a través de un menú dispone de dos opciones principales, jugar contra un jugador o contra la máquina (La máquina no tiene diferentes niveles de inteligencia, dispone solo de uno, y es el máximo, no se le puede ganar, como mucho empatar, independientemente de que se empiece primero o no).
+
+En cada turno se escribe el número de la casilla (del **1** al **9**) y se pulsa **Enter**; cuando le toca a la máquina, basta con pulsar **Enter** para que mueva. En cualquier turno se puede escribir **0** para abandonar la partida y volver al menú, y en el menú el **0** cierra el juego.
 # Cómo ejecutarlo
 Hace falta **Java 11** o superior. Para generar el juego, con [Maven](https://maven.apache.org) instalado:
 
