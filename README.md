@@ -7,19 +7,21 @@ En cada turno se escribe el número de la casilla (del **1** al **9**) y se puls
 
 El juego está en **español** e **inglés**, y el idioma se cambia con la opción **5** del menú.
 # Cómo ejecutarlo
-Hace falta **Java 11** o superior. Para generar el juego, con [Maven](https://maven.apache.org) instalado:
+Hace falta **Java 11** o superior. Descarga el ZIP de la [última versión](https://github.com/RaulitoRS97/tres_en_raya_consola/releases/latest), descomprímelo y, para jugar:
+
+- **Windows:** doble clic en `TresEnRaya.bat`.
+- **macOS y Linux:** doble clic en `TresEnRaya.command` (en Linux, según el escritorio, hay que elegir *Ejecutar en un terminal*).
+- **Desde cmd, PowerShell, Windows Terminal o la terminal de macOS y Linux:** `java -jar TresEnRaya.jar`. En Git Bash, para que los marcos se vean bien: `java -Dstdout.encoding=UTF-8 -jar TresEnRaya.jar`
+
+Si macOS bloquea `TresEnRaya.command` por venir de Internet, abre Terminal en esa carpeta y ejecuta `java -jar TresEnRaya.jar`, o autorízalo en *Ajustes del Sistema > Privacidad y seguridad*.
+
+También puedes generar el juego a partir del código, con [Maven](https://maven.apache.org) instalado:
 
 ```bash
 mvn package
 ```
 
-Esto crea `target/TresEnRaya.jar`, que ya lleva dentro todo lo necesario. Para jugar:
-
-- **Windows:** doble clic en `TresEnRaya.bat`.
-- **macOS y Linux:** doble clic en `TresEnRaya.command` (en Linux, según el escritorio, hay que elegir *Ejecutar en un terminal*).
-- **Desde cmd, PowerShell, Windows Terminal o la terminal de macOS y Linux:** `java -jar target/TresEnRaya.jar`. En Git Bash, para que los marcos se vean bien: `java -Dstdout.encoding=UTF-8 -jar target/TresEnRaya.jar`
-
-Para pasarle el juego a otra persona basta con el JAR y el script de su sistema en la misma carpeta. Si macOS bloquea `TresEnRaya.command` por venir de Internet, abre Terminal en esa carpeta y ejecuta `java -jar TresEnRaya.jar`, o autorízalo en *Ajustes del Sistema > Privacidad y seguridad*.
+Esto crea `target/TresEnRaya.jar`, que ya lleva dentro todo lo necesario. Los dos scripts lo encuentran ahí, así que se abre igual, con doble clic. Para pasarle el juego a otra persona basta con el JAR y el script de su sistema en la misma carpeta.
 # Capturas
 ### 1. Portada inicial al ejecutar el programa:
 ![Captura portada](https://raw.githubusercontent.com/RaulitoRS97/tres_en_raya_consola/master/capturas/CapturaPortada.png)
