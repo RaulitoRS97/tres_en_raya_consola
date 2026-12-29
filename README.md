@@ -4,6 +4,8 @@ Clásico Juego del *Tres En Raya*.
 El juego se lleva a cabo por **consola**, el usuario a través de un menú dispone de dos opciones principales, jugar contra un jugador o contra la máquina (La máquina no tiene diferentes niveles de inteligencia, dispone solo de uno, y es el máximo, no se le puede ganar, como mucho empatar, independientemente de que se empiece primero o no).
 
 En cada turno se escribe el número de la casilla (del **1** al **9**) y se pulsa **Enter**; cuando le toca a la máquina, basta con pulsar **Enter** para que mueva. En cualquier turno se puede escribir **0** para abandonar la partida y volver al menú, y en el menú el **0** cierra el juego.
+
+El juego está en **español** e **inglés**, y el idioma se cambia con la opción **5** del menú.
 # Cómo ejecutarlo
 Hace falta **Java 11** o superior. Para generar el juego, con [Maven](https://maven.apache.org) instalado:
 
@@ -31,3 +33,5 @@ Para pasarle el juego a otra persona basta con el JAR y el script de su sistema 
 Aunque está hecho en consola, la **interfaz es muy intuitiva y vistosa**, hace uso de caracteres **ASCII extendido**, y usa distintos colores gracias a los **códigos de escape ANSI**, los cuales por defecto se soportan en la mayoría de consolas de **Linux**, y en **Windows 10 y 11** el propio juego los activa al arrancar mediante la librería [Jansi](https://github.com/fusesource/jansi), sin modificar el registro, y deja la consola como estaba al salir. Los colores están elegidos para que se lean tanto con fondo oscuro como con fondo claro.
 
 Importante decir que la ejecución del programa funcionará correctamente en consola *cmd* o *bash*, pero en las consolas de los *IDE's* normalmente se verá sin colores, porque su salida no es un terminal; si tu IDE interpreta los **códigos ANSI** (Eclipse lo hace desde la versión 2022-09), añade `-Djansi.mode=force` a los argumentos de la máquina virtual (*VM arguments*). Además, a la hora de desarrollar, hay que tener cierto cuidado con la codificación que le damos a nuestros *.java* debido a que puede reemplazar los caracteres **ASCII extendido** utilizados. Los *.java* están en **UTF-8** y *messages.properties*, que contiene los textos del juego, en **ISO-8859-1**; si al guardarlo se estropean las tildes, los tests avisan.
+# Licencia
+Este proyecto se distribuye bajo la licencia [GNU GPL v3](LICENSE).
