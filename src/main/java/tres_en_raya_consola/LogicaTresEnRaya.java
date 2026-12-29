@@ -246,16 +246,19 @@ public class LogicaTresEnRaya {
 							else if(tablero[7] == 0) {tablero[7] = jugador;}
 						}
 					}
-					//Si el paso es Dos, es decir el oponente empezo en el centro o en una arista, y nosotros le pusimos en una esquina, pasaremos a poner en una esquina, o a un borde:
+					//Si el paso es Dos, es decir el oponente empezo en el centro y le pusimos en una esquina, o empezo en una arista y le pusimos en el centro, pasaremos a poner en una esquina, o a un borde:
 					else if(numPasoGenerico == 2) {
-						if(tablero[0] == 0) {tablero[0] = jugador;}
-						else if(tablero[2] == 0) {tablero[2] = jugador;}
-						else if(tablero[6] == 0) {tablero[6] = jugador;}
-						else if(tablero[8] == 0) {tablero[8] = jugador;}
-						else if(tablero[1] == 0) {tablero[1] = jugador;}
-						else if(tablero[3] == 0) {tablero[3] = jugador;}
-						else if(tablero[5] == 0) {tablero[5] = jugador;}
-						else if(tablero[7] == 0) {tablero[7] = jugador;}
+						//Antes de nada comprobamos si el oponente puede crear dos caminos a la vez, y si es asi se tapa:
+						if(!realizaMovimientoDefensaEspecial(jugadorContrario)) {
+							if(tablero[0] == 0) {tablero[0] = jugador;}
+							else if(tablero[2] == 0) {tablero[2] = jugador;}
+							else if(tablero[6] == 0) {tablero[6] = jugador;}
+							else if(tablero[8] == 0) {tablero[8] = jugador;}
+							else if(tablero[1] == 0) {tablero[1] = jugador;}
+							else if(tablero[3] == 0) {tablero[3] = jugador;}
+							else if(tablero[5] == 0) {tablero[5] = jugador;}
+							else if(tablero[7] == 0) {tablero[7] = jugador;}
+						}
 					}
 				}
 				//Si es el que empieza o empezo primero, hara las siguientes estrategias en funcion del numero de paso en el que este:
