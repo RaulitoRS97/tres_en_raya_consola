@@ -4,8 +4,6 @@ import org.apache.commons.lang3.StringUtils;
 
 //Clase que contiene toda la logica del juego, como las comprobaciones, los pasos a realizar por la IA ...:
 public class LogicaTresEnRaya {
-	//String para parametrizar el idioma de los textos externalizados (por defecto es español):
-	private static String idioma="ES.";
 	//Atributos privados para la clase:
 	private int [] tablero;
 	//Atributos privados que funcionan de manera interna para la clase:
@@ -359,8 +357,8 @@ public class LogicaTresEnRaya {
 		//Aumentamos el turno:
 		setTurnoUp();
 	}
-	//Metodo get para dibujar el tablero de las 3 en raya, con la informacion actual, recibe un String con el separador de interfaz a usar:
-	public void getDibujaTablero(String separadorInterfaz) {
+	//Metodo get para dibujar el tablero de las 3 en raya, con la informacion actual, recibe un String con el separador de interfaz a usar, y otro con el idioma de los textos:
+	public void getDibujaTablero(String separadorInterfaz, String idioma) {
 		//Strings para guardar el texto procesado a mostrar e imprimirlo del tiron y asi que no se vea el cursor moverse como locooo:
 		String cuerpo = "";
 		//Codigos de escape ANSI que representan diferentes colores, destacar que cada codigo tiene delante el codigo de reinicio '\u0001B[0m':
@@ -398,7 +396,7 @@ public class LogicaTresEnRaya {
 			else if(tablero[2] == 2 && tablero[4] == 2 && tablero[6] == 2) {pos1 = 2; pos2 = 4; pos3 = 6;}
 		}
 		//Procesamos el tablero:
-		cuerpo+=calcularMensajesInterfaz(separadorInterfaz, AMARILLO_BRILLANTE+"TABLERO", 1)+"\r\n";
+		cuerpo+=calcularMensajesInterfaz(separadorInterfaz, AMARILLO_BRILLANTE+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.mensaje.tablero"), 1)+"\r\n";
 		cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.inicio"), 1)+"\r\n";
 		cuerpo+=calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"LogicaTresEnRaya.consola.getDibujaTablero.dibujo.bloque.vacio"), 1)+"\r\n";
 		//Bucle for encargado de procesar parte del tablero, segun la informacion contenida actual:
