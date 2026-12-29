@@ -3,7 +3,10 @@ package tres_en_raya_consola;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
@@ -69,6 +72,13 @@ class UsoTresEnRayaTest {
 		}
 		esperado.addAll(List.of("Introduzca una", "Turno: 1", "Turno: 2", "Turno: 3", "Turno: 4", "Turno: 5", "Turno: 5", "FELICIDADES", "Pulse enter para", "Introduzca una"));
 		assertEquals(esperado, buscar("Introduzca una|Turno: \\d|Error,|FELICIDADES|Pulse enter para", pantalla));
+	}
+
+	@Test
+	void laPortadaMuestraLaVersionDelPom() throws Exception {
+		String version = buscar("(?<=<artifactId>tres-en-raya-consola</artifactId>\\s{1,9}<version>)[^<]+", Files.readString(Path.of("pom.xml"))).get(0);
+		//La portada se dibuja 5 veces. La tilde de 'Versión' puede ocupar mas de un caracter, segun la codificacion. Los colores pueden salir o no:
+		assertEquals(Collections.nCopies(5, version), buscar("(?<=Versi.{1,3}n: )\\S+", ejecutar("0\n").replaceAll("\u001B\\[[0-9;]*m", "")));
 	}
 
 	//Escribe las entradas, sale por el menu y devuelve los textos que dependen del idioma en el orden en que aparecen por primera vez.
