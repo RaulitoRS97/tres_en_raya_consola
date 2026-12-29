@@ -1,0 +1,43 @@
+# Compila, pasa los tests y arranca el juego en los tres sistemas operativos con cada subida
+name: Tests
+
+on:
+  push:
+  workflow_dispatch: # Permite lanzarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.sistema }}, Java ${{ matrix.java }}
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false # Si falla un sistema, los demás siguen hasta el final
+      matrix:
+        sistema: [windows-latest, ubuntu-latest, macos-latest]
+        java: [11, 25] # La mínima que admite el juego y una reciente
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+
+      - name: Compilar y pasar los tests
+        run: mvn -B package
+
+      # Elige inglés, sale, y comprueba que el JAR se abre con el script de cada sistema:
+      - name: Arrancar con TresEnRaya.bat
+        if: runner.os == 'Windows'
+        shell: bash
+        # Sin "call", cmd termina bien aunque el juego haya fallado:
+        run: printf '5\n2\n\n0\n' | cmd //c call TresEnRaya.bat | grep 'It has been changed to English'
+
+      - name: Arrancar con TresEnRaya.command
+        if: runner.os != 'Windows'
+        shell: bash
+        run: printf '5\n2\n\n0\n' | ./TresEnRaya.command | grep 'It has been changed to English'
