@@ -14,7 +14,7 @@ fallo() {
 jar="$carpeta/TresEnRaya.jar"
 [ -f "$jar" ] || jar="$carpeta/target/TresEnRaya.jar"
 [ -f "$jar" ] || fallo "No se encuentra TresEnRaya.jar. Puedes crearlo con: mvn package"
-java -version >/dev/null 2>&1 || fallo "No se encuentra Java. Instala Java 11 o superior y vuelve a intentarlo."
+java -version >/dev/null 2>&1 || fallo "No se encuentra Java. Instala Java 21 o superior y vuelve a intentarlo."
 
 # El código 130 es una salida con Ctrl+C, que no es un fallo:
-java -jar "$jar" || [ $? -eq 130 ] || fallo "Si el juego no ha llegado a abrirse, comprueba que tienes Java 11 o superior."
+java -jar "$jar" || [ $? -eq 130 ] || fallo "Si el juego no ha llegado a abrirse, comprueba que tienes Java 21 o superior."

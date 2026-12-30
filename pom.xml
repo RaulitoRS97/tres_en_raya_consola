@@ -13,7 +13,7 @@
   <url>https://github.com/RaulitoRS97/tres_en_raya_consola</url>
 
   <properties>
-    <maven.compiler.release>11</maven.compiler.release>
+    <maven.compiler.release>21</maven.compiler.release>
     <!-- Codificación de los .java. messages.properties está en ISO-8859-1 y se copia sin filtrar, tal cual -->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>

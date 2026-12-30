@@ -17,7 +17,7 @@ Juego personal en Java con Maven, en español e inglés. Funciona en Windows, ma
 
 ## Ficha del flujo
 
-- Hace falta Java 11 o superior y Maven.
+- Hace falta Java 21 o superior y Maven.
 - Compilar, probar y crear el JAR: `mvn package`
 - Probar todo: `mvn test` · una parte: `mvn test -Dtest=LogicaTresEnRayaTest`
 - Arrancar: `java -jar target/TresEnRaya.jar`, `./TresEnRaya.command` (macOS y Linux) o `TresEnRaya.bat` (Windows)

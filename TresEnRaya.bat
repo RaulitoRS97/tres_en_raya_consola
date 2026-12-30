@@ -8,7 +8,7 @@ if not exist "%JAR%" goto sinjar
 where java >nul 2>nul
 if errorlevel 1 goto sinjava
 java -jar "%JAR%"
-if errorlevel 1 echo Si el juego no ha llegado a abrirse, comprueba que tienes Java 11 o superior.& pause
+if errorlevel 1 echo Si el juego no ha llegado a abrirse, comprueba que tienes Java 21 o superior.& pause
 exit /b
 
 :sinjar
@@ -17,6 +17,6 @@ pause
 exit /b 1
 
 :sinjava
-echo No se encuentra Java. Instala Java 11 o superior y vuelve a intentarlo.
+echo No se encuentra Java. Instala Java 21 o superior y vuelve a intentarlo.
 pause
 exit /b 1

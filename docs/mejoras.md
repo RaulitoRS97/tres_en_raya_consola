@@ -15,7 +15,7 @@ Orden propuesto para la 1.4.0: cerrar la M1; después M7 y M8, porque son peque�
 | M4 | Pintar en verde las dos líneas si se gana con ambas | Fallo | Media | Pequeño | Pendiente |
 | M5 | Unir los cuatro modos, los dos menús y los textos | Arquitectura | Alta | Medio | Pendiente |
 | M6 | Simplificar la máquina, el ganador y el dibujo | Arquitectura | Alta | Medio | Pendiente |
-| M7 | Subir la versión mínima de Java | Mantenimiento | Media | Pequeño | Pendiente |
+| M7 | Subir la versión mínima de Java | Mantenimiento | Media | Pequeño | Planeada |
 | M8 | Pasar los textos a UTF-8 | Mantenimiento | Media | Pequeño | Pendiente |
 | M9 | Que GitHub monte el ZIP al subir la etiqueta | Mantenimiento | Media | Pequeño | Pendiente |
 | M10 | No repetir las pruebas del mismo commit | Mantenimiento | Media | Pequeño | Pendiente |
@@ -75,12 +75,12 @@ Orden propuesto para la 1.4.0: cerrar la M1; después M7 y M8, porque son peque�
 - **Riesgo:** cambiar alguna jugada sin querer. Lo detectan los tests de M1, que dicen que algo ha cambiado pero no qué: para verlo hay que comparar la lista de partidas con la de la versión anterior.
 
 ### M7 — Subir la versión mínima de Java
-- **Hoy:** el juego pide Java 11, sin que conste el motivo.
-- **Propuesta:** pasar a una versión moderna con soporte largo. Falta decidir cuál: cuanto más nueva, más personas tendrán que instalar Java para jugar.
-- **Dónde:** `pom.xml:16`, `.github/workflows/tests.yml`, el README y los avisos de `TresEnRaya.bat` y `TresEnRaya.command`.
-- **A quién afecta:** a quien juega con un Java antiguo.
-- **Prueba:** pedido por el usuario el 2026-12-30.
-- **Riesgo:** quien tenga un Java anterior verá un `UnsupportedClassVersionError`, que no explica qué hacer. Los scripts ya añaden que hace falta otro Java. Compilar puede funcionar y arrancar no, porque Maven y el script pueden usar Java distintos.
+- **Hoy:** la 1.3.0 pide Java 11, sin que conste el motivo.
+- **Plan aprobado el 2026-12-30**, desde el commit 10ba893: pedir Java 21 en el `pom.xml`, en GitHub (que probará con la 21 y la 25), en los avisos de los dos scripts y en los documentos. El motivo, en el [ADR 0006](adr/0006-java-21-como-minimo.md).
+- **A quién afecta:** a quien juega con un Java anterior. La 1.3.0 le sigue funcionando.
+- **Prueba:** programada en la rama `java-21`. La pantalla sale idéntica y pasan los 32 tests, con uno nuevo que comprueba que todos los avisos piden el Java del `pom.xml`. No hace falta actualizar los plugins ni JUnit.
+- **Riesgo:** quien tenga un Java anterior verá un error técnico, `UnsupportedClassVersionError`. Los scripts añaden debajo que hace falta Java 21; con `java -jar` no sale ese aviso.
+- **Falta:** que pase en GitHub, que es donde se prueba con el propio Java 21, y que el usuario confirme que funciona.
 
 ### M8 — Pasar los textos a UTF-8
 - **Hoy:** `messages.properties` está en ISO-8859-1 y el resto del proyecto en UTF-8. Un editor moderno puede estropear las tildes al guardarlo.
@@ -162,4 +162,4 @@ Ninguna todavía con este formato. Lo hecho en la 1.3.0 está en [su publicació
 - Cambiar la máquina por minimax. Ganaría menos veces en general ([ADR 0003](adr/0003-la-maquina-juega-con-reglas.md)).
 - Elegir el idioma según el sistema. Quien habla español con el sistema en inglés, catalán o gallego vería el juego en inglés.
 - Dependabot. Solo hay dos librerías, y basta con mirarlas al preparar cada versión.
-- Actualizar los plugins de Maven y JUnit. Funcionan y no tienen avisos de seguridad; se revisará al hacer M7.
+- Actualizar los plugins de Maven y JUnit. Funcionan también con Java 21 y no tienen avisos de seguridad.

@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
+import java.util.Set;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -95,6 +96,17 @@ class UsoTresEnRayaTest {
 		String version = buscar("(?<=<artifactId>tres-en-raya-consola</artifactId>\\s{1,9}<version>)[^<]+", Files.readString(Path.of("pom.xml"))).get(0);
 		//La portada se dibuja 5 veces. La tilde de 'Versión' puede ocupar mas de un caracter, segun la codificacion. Los colores pueden salir o no:
 		assertEquals(Collections.nCopies(5, version), buscar("(?<=Versi.{1,3}n: )\\S+", ejecutar("0\n").replaceAll("\u001B\\[[0-9;]*m", "")));
+	}
+
+	//Quien no tenga el Java que hace falta solo se entera por estos avisos:
+	@Test
+	void losAvisosPidenElJavaDelPom() throws Exception {
+		String java = buscar("(?<=<maven.compiler.release>)\\d+", Files.readString(Path.of("pom.xml"))).get(0);
+		for(String fichero : List.of("TresEnRaya.bat", "TresEnRaya.command", "README.md", "CLAUDE.md")) {
+			assertEquals(Set.of(java), Set.copyOf(buscar("(?<=Java )\\d+(?=\\W+o superior)", Files.readString(Path.of(fichero)))), fichero);
+		}
+		//GitHub prueba primero con la version minima:
+		assertEquals(List.of(java), buscar("(?<=java: \\[)\\d+", Files.readString(Path.of(".github/workflows/tests.yml"))));
 	}
 
 	//Una partida que ganan las O y otra que acaba en empate:

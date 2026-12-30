@@ -11,3 +11,4 @@ Los cinco primeros son retrospectivos: se escribieron el 2026-12-30 a partir de 
 | [0003](0003-la-maquina-juega-con-reglas.md) | La máquina juega con reglas propias y no pierde nunca | Aceptado |
 | [0004](0004-textos-en-un-solo-fichero.md) | Los textos de los dos idiomas, en un solo fichero | Aceptado |
 | [0005](0005-colores-para-cualquier-fondo.md) | Colores que se leen con cualquier fondo | Aceptado |
+| [0006](0006-java-21-como-minimo.md) | Java 21 como mínimo | Aceptado |

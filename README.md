@@ -7,7 +7,7 @@ En cada turno se escribe el número de la casilla (del **1** al **9**) y se puls
 
 El juego está en **español** e **inglés**, y el idioma se cambia con la opción **5** del menú.
 # Cómo ejecutarlo
-Hace falta **Java 11** o superior. Descarga el ZIP de la [última versión](https://github.com/RaulitoRS97/tres_en_raya_consola/releases/latest), descomprímelo y, para jugar:
+Hace falta **Java 21** o superior. Descarga el ZIP de la [última versión](https://github.com/RaulitoRS97/tres_en_raya_consola/releases/latest), descomprímelo y, para jugar:
 
 - **Windows:** doble clic en `TresEnRaya.bat`.
 - **macOS y Linux:** doble clic en `TresEnRaya.command` (en Linux, según el escritorio, hay que elegir *Ejecutar en un terminal*).
