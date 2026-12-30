@@ -29,7 +29,7 @@ Juego personal en Java con Maven, en español e inglés. Funciona en Windows, ma
 ## Convenciones
 
 - Los nombres y los comentarios van en español. Los `.java` llevan tabuladores, y sus comentarios, por costumbre, no llevan tildes.
-- `messages.properties` está en **ISO-8859-1** y los `.java` en UTF-8. Si un editor lo abre como si fuera UTF-8 y lo guarda, las tildes se pierden. Los tests avisan.
+- Los `.java` y `messages.properties` están en UTF-8. Eclipse abre los `.properties` como ISO-8859-1 y puede estropear las tildes al guardar; el ajuste está en el README. Los tests avisan.
 - Las claves de los textos se escriben enteras en el código, sin el prefijo `ES.` o `EN.`. No se montan a trozos: un test compara las del código con las del fichero.
 - Los tests que usan `UsoTresEnRaya` en el mismo proceso llevan `@ResourceLock(Resources.SYSTEM_OUT)`, porque se ejecutan a la vez y comparten la consola y el idioma.
 - Para comprobar que la pantalla no ha cambiado, comparar con el JAR publicado ejecutando los dos con `-Djansi.mode=force`. Sin eso, al redirigir la salida se pierden los colores y los borrados. El JAR está en el ZIP de la [última versión](https://github.com/RaulitoRS97/tres_en_raya_consola/releases/latest). La versión de la portada siempre será distinta, y la máquina empieza en una esquina al azar, así que contra ella hay que fijar el azar en los dos.

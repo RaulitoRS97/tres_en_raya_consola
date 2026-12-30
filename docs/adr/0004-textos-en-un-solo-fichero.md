@@ -14,4 +14,4 @@ No consta por qué no se usó un fichero por idioma, que es lo habitual en Java.
 - Cambiar de idioma es cambiar un prefijo, sin reiniciar.
 - Una clave que falta no cierra el juego: sale un aviso en su lugar. Por eso `MessagesTest` comprueba que los dos idiomas tienen las mismas claves y que son las que usa el código.
 - Los dibujos no van aquí: son iguales en los dos idiomas y están en `Dibujos.java`.
-- El fichero está en ISO-8859-1 sin que conste el motivo. Se va a pasar a UTF-8 (M8 en [mejoras](../mejoras.md)).
+- El fichero está en UTF-8 desde la 1.4.0. Antes estaba en ISO-8859-1, sin que conste el motivo. Java lee bien las dos, así que `MessagesTest` comprueba que no cambie sin querer.

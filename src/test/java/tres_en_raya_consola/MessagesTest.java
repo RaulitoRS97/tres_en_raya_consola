@@ -1,5 +1,6 @@
 package tres_en_raya_consola;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.nio.file.Files;
@@ -39,9 +40,11 @@ class MessagesTest {
 		assertEquals(Set.of(), conIA);
 	}
 
-	//El fichero esta en ISO-8859-1. Al guardarlo con otra codificacion, las tildes se pueden convertir en otros caracteres o en interrogaciones:
+	//El fichero esta en UTF-8. Al guardarlo con otra codificacion, las tildes se pueden convertir en otros caracteres o en interrogaciones.
+	//Si se guarda entero en ISO-8859-1, Java lo lee bien y en el juego no se nota, por eso se comprueba aparte:
 	@Test
 	void lasTildesNoEstanEstropeadas() {
+		assertDoesNotThrow(() -> Files.readString(Path.of("src/main/resources/tres_en_raya_consola/messages.properties")), "El fichero no esta en UTF-8");
 		Set<String> estropeados = new TreeSet<>(TEXTOS.keySet());
 		estropeados.removeIf(clave -> TEXTOS.getString(clave).matches("[ -~¡¿áéíóúüñÁÉÍÓÚÜÑ]*") && !TEXTOS.getString(clave).matches(".*\\w\\?\\w.*"));
 		assertEquals(Set.of(), estropeados);

@@ -164,7 +164,8 @@ class UsoTresEnRayaTest {
 	@ResourceLock(Resources.SYSTEM_OUT)
 	void laPortadaDibujaLasXEnDiagonal() {
 		List<String> portada = List.of(UsoTresEnRaya.calcularPortada(2, UsoTresEnRaya.CYAN_BRILLANTE).replaceAll("\u001B\\[[0-9;]*m", "").split("\r\n"));
-		//Las dos primeras lineas son el borde y la version:
+		//Las dos primeras lineas son el borde y la version, que cambia. De ella solo se mira el texto:
+		assertTrue(portada.get(1).contains(" Versión: "), portada.get(1));
 		assertEquals(List.of(
 				"│         ┌────────────┬────────────┬────────────┐         │",
 				"│         │            │            │            │         │",

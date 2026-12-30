@@ -16,7 +16,7 @@ Orden propuesto para la 1.4.0: cerrar la M1; después M7 y M8, porque son peque�
 | M5 | Unir los cuatro modos, los dos menús y los textos | Arquitectura | Alta | Medio | Pendiente |
 | M6 | Simplificar la máquina, el ganador y el dibujo | Arquitectura | Alta | Medio | Pendiente |
 | M7 | Subir la versión mínima de Java | Mantenimiento | Media | Pequeño | Planeada |
-| M8 | Pasar los textos a UTF-8 | Mantenimiento | Media | Pequeño | Pendiente |
+| M8 | Pasar los textos a UTF-8 | Mantenimiento | Media | Pequeño | Planeada |
 | M9 | Que GitHub monte el ZIP al subir la etiqueta | Mantenimiento | Media | Pequeño | Pendiente |
 | M10 | No repetir las pruebas del mismo commit | Mantenimiento | Media | Pequeño | Pendiente |
 | M11 | Incluir la licencia de Jansi en el JAR | Mantenimiento | Media | Pequeño | Pendiente |
@@ -30,7 +30,7 @@ Orden propuesto para la 1.4.0: cerrar la M1; después M7 y M8, porque son peque�
 
 ### M1 — Reforzar los tests antes de simplificar
 - **Hoy:** programada y subida en la rama `reforzar-tests` (commit 93088af). De 23 tests se pasa a 31.
-- **Prueba:** en GitHub pasan en Windows y Linux. Los dos trabajos de macOS se cancelaron por falta de máquinas; en un Mac pasan los 31.
+- **Prueba:** en GitHub pasan en los tres sistemas (commit 10ba893, que los incluye).
 - **Falta:** que el usuario la dé por buena.
 - **Riesgo:** ninguno para quien juega; el juego no cambia.
 
@@ -80,15 +80,16 @@ Orden propuesto para la 1.4.0: cerrar la M1; después M7 y M8, porque son peque�
 - **A quién afecta:** a quien juega con un Java anterior. La 1.3.0 le sigue funcionando.
 - **Prueba:** programada en la rama `java-21`. La pantalla sale idéntica y pasan los 32 tests, con uno nuevo que comprueba que todos los avisos piden el Java del `pom.xml`. No hace falta actualizar los plugins ni JUnit.
 - **Riesgo:** quien tenga un Java anterior verá un error técnico, `UnsupportedClassVersionError`. Los scripts añaden debajo que hace falta Java 21; con `java -jar` no sale ese aviso.
-- **Falta:** que pase en GitHub, que es donde se prueba con el propio Java 21, y que el usuario confirme que funciona.
+- **En GitHub** (commit d53926d): pasa con Java 21 y 25 en Windows y Linux. Los trabajos de macOS se cancelaron por falta de máquinas.
+- **Falta:** que el usuario confirme que funciona.
 
 ### M8 — Pasar los textos a UTF-8
-- **Hoy:** `messages.properties` está en ISO-8859-1 y el resto del proyecto en UTF-8. Un editor moderno puede estropear las tildes al guardarlo.
-- **Propuesta:** guardarlo en UTF-8, que es lo que Java espera en estos ficheros desde la versión 9.
-- **Dónde:** `messages.properties`, el comentario de `pom.xml:17`, el README, `CLAUDE.md`, el [ADR 0004](adr/0004-textos-en-un-solo-fichero.md) y `MessagesTest`.
-- **A quién afecta:** a quien edite los textos.
-- **Prueba:** pedido por el usuario el 2026-12-30. En una copia, con el fichero convertido, pasan los 31 tests.
-- **Riesgo:** que alguna tilde salga mal en pantalla. Lo detecta `MessagesTest`.
+- **Hoy:** en la 1.3.0, `messages.properties` está en ISO-8859-1 y el resto del proyecto en UTF-8. `git diff` y muchos editores enseñan mal las tildes.
+- **Plan aprobado el 2026-12-30**, desde el commit d53926d: convertir el fichero, comprobar en `MessagesTest` que sigue en UTF-8 y corregir lo que dice que está en ISO-8859-1.
+- **A quién afecta:** a quien edite los textos. Quien juega no nota nada.
+- **Prueba:** programada en la rama `textos-utf8`. La pantalla sale idéntica en los dos idiomas, y los tests detectan las siete formas de estropear los textos que se probaron.
+- **Riesgo:** Eclipse abre los `.properties` como ISO-8859-1 y enseña mal las tildes si no se le indica. El ajuste está en el README.
+- **Falta:** que pase en GitHub y que el usuario confirme que funciona.
 
 ### M9 — Que GitHub monte el ZIP al subir la etiqueta
 - **Hoy:** el ZIP de cada versión se monta a mano, y nada impide publicar una etiqueta que no coincida con el `pom.xml`.
