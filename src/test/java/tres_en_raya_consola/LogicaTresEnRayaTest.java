@@ -26,14 +26,24 @@ class LogicaTresEnRayaTest {
 	//El test tiene sus propias lineas ganadoras para no depender de la clase que esta probando:
 	private static final int[][] LINEAS = {{1,2,3},{4,5,6},{7,8,9},{1,4,7},{2,5,8},{3,6,9},{1,5,9},{3,5,7}};
 
+	//Ademas de no perder, se comprueba cuantas partidas distintas hay y cuantas gana, para enterarse si la IA empieza a jugar mejor o peor.
+	//El 'hashCode' resume la lista entera, y cambia si alguna jugada es distinta. Estos numeros solo hay que cambiarlos si se cambia a proposito como juega:
 	@Test
 	void laIaNoPierdeNuncaCuandoEmpiezaElJugador() {
-		assertEquals(List.of(), partidasQuePierdeLaIa(2));
+		List<List<Integer>> partidas = partidasContraLaIa(2);
+		assertEquals(List.of(), ganadasPor(1, partidas));
+		assertEquals(652, partidas.size());
+		assertEquals(436, ganadasPor(2, partidas).size());
+		assertEquals(-436378783, partidas.hashCode());
 	}
 
 	@Test
 	void laIaNoPierdeNuncaCuandoEmpiezaElla() {
-		assertEquals(List.of(), partidasQuePierdeLaIa(1));
+		List<List<Integer>> partidas = partidasContraLaIa(1);
+		assertEquals(List.of(), ganadasPor(2, partidas));
+		assertEquals(472, partidas.size());
+		assertEquals(456, ganadasPor(1, partidas).size());
+		assertEquals(570883521, partidas.hashCode());
 	}
 
 	//Una partida se puede abandonar a medias, y la siguiente no debe heredar nada de ella, tampoco la estrategia de la IA:
@@ -58,6 +68,9 @@ class LogicaTresEnRayaTest {
 				UsoTresEnRaya.BLANCO, UsoTresEnRaya.BLANCO_BRILLANTE, UsoTresEnRaya.NEGRO_BRILLANTE, UsoTresEnRaya.AMARILLO_BRILLANTE)) {
 			String linea = LogicaTresEnRaya.calcularMensajesInterfaz("──────────", color + "texto", 0);
 			assertEquals("│ texto    │", quitarColores(linea));
+			//Centrado, si sobra un espacio impar va a la derecha:
+			String centrada = LogicaTresEnRaya.calcularMensajesInterfaz("──────────", color + "texto", 1);
+			assertEquals("│  texto   │", quitarColores(centrada));
 		}
 	}
 
@@ -130,11 +143,37 @@ class LogicaTresEnRayaTest {
 				"│         │   vvvvvv   │   cc  cc   │            │         │"), dibujar(List.of(1, 4, 2, 3, 6, 5, 8, 7)).stream().filter(linea -> linea.matches(".*[crv].*")).collect(Collectors.toList()));
 	}
 
-	//Juega la partida y devuelve las 19 lineas del tablero final, sin el borde, el titulo ni el turno.
-	//Las fichas salen con la inicial de su color, 'c' de cian, 'r' de rojo y 'v' de verde, y los bordes tambien si se colorean por error:
+	@Test
+	@ResourceLock(Resources.SYSTEM_OUT)
+	void lasOchoLineasGanadorasSalenEnVerde() throws Exception {
+		for(int[] linea : LINEAS) {
+			for(int jugador = 1 ; jugador <= 2 ; jugador++) {
+				LogicaTresEnRaya juego = new LogicaTresEnRaya();
+				for(int casilla : linea) {juego.setMueveJugador(casilla, jugador);}
+				assertEquals(List.of(linea[0], linea[1], linea[2]), casillasVerdes(dibujar(juego)));
+			}
+		}
+	}
+
+	//Cada casilla ocupa 12 caracteres, y la primera linea de su ficha es la tercera del tablero:
+	private static List<Integer> casillasVerdes(List<String> tablero) {
+		List<Integer> verdes = new ArrayList<>();
+		for(int i = 0 ; i < 9 ; i++) {
+			int columna = 11 + i % 3 * 13;
+			if(tablero.get(2 + i / 3 * 6).substring(columna, columna + 12).contains("v")) {verdes.add(i + 1);}
+		}
+		return verdes;
+	}
+
 	private static List<String> dibujar(List<Integer> partida) throws Exception {
 		LogicaTresEnRaya juego = new LogicaTresEnRaya();
 		for(int i = 0 ; i < partida.size() ; i++) {juego.setMueveJugador(partida.get(i), turnoDe(partida.subList(0, i)));}
+		return dibujar(juego);
+	}
+
+	//Devuelve las 19 lineas del tablero, sin el borde, el titulo ni el turno.
+	//Las fichas salen con la inicial de su color, 'c' de cian, 'r' de rojo y 'v' de verde, y los bordes tambien si se colorean por error:
+	private static List<String> dibujar(LogicaTresEnRaya juego) throws Exception {
 		ByteArrayOutputStream pantalla = new ByteArrayOutputStream();
 		PrintStream consola = System.out;
 		System.setOut(new PrintStream(pantalla, true, "UTF-8"));
@@ -152,22 +191,25 @@ class LogicaTresEnRayaTest {
 		return texto.replaceAll("\u001B\\[[0-9;]*m", "");
 	}
 
-	private static List<List<Integer>> partidasQuePierdeLaIa(int ia) {
-		List<List<Integer>> derrotas = new ArrayList<>();
-		explorar(new ArrayList<>(), ia, derrotas);
-		return derrotas;
+	private static List<List<Integer>> partidasContraLaIa(int ia) {
+		List<List<Integer>> partidas = new ArrayList<>();
+		explorar(new ArrayList<>(), ia, partidas);
+		return partidas;
 	}
 
-	//Continua la partida con todos los movimientos posibles del jugador y todas las respuestas posibles de la IA:
-	private static void explorar(List<Integer> partida, int ia, List<List<Integer>> derrotas) {
-		if(gana(partida, 3 - ia)) {
-			derrotas.add(List.copyOf(partida));
+	private static List<List<Integer>> ganadasPor(int jugador, List<List<Integer>> partidas) {
+		return partidas.stream().filter(partida -> gana(partida, jugador)).collect(Collectors.toList());
+	}
+
+	//Continua la partida con todos los movimientos posibles del jugador y todas las respuestas posibles de la IA, y guarda las terminadas:
+	private static void explorar(List<Integer> partida, int ia, List<List<Integer>> partidas) {
+		if(gana(partida, 1) || gana(partida, 2) || partida.size() == 9) {
+			partidas.add(List.copyOf(partida));
 			return;
 		}
-		if(gana(partida, ia) || partida.size() == 9) {return;}
 		for(int casilla : turnoDe(partida) == ia ? respuestasIa(partida, ia) : casillasLibres(partida)) {
 			partida.add(casilla);
-			explorar(partida, ia, derrotas);
+			explorar(partida, ia, partidas);
 			partida.remove(partida.size() - 1);
 		}
 	}
