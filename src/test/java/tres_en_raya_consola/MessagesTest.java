@@ -50,7 +50,7 @@ class MessagesTest {
 		assertEquals(Set.of(), estropeados);
 	}
 
-	//La interfaz tiene 58 de ancho, y los textos llevan un espacio delante:
+	//La interfaz tiene 58 de ancho, y los textos llevan un espacio delante. Las opciones de los menus llevan ademas su numero, y las mide UsoTresEnRayaTest:
 	@Test
 	void todosLosTextosCabenEnLaInterfaz() {
 		Set<String> largos = new TreeSet<>(TEXTOS.keySet());

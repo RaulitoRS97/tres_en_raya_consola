@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.regex.MatchResult;
@@ -142,6 +143,22 @@ class UsoTresEnRayaTest {
 				"(1) Spanish.", "(2) English.", "(0) Exit without changing language.",
 				"Error, please enter a valid option:",
 				"Se ha cambiado a Español", "Pulse enter para continuar ..."), mensajes(errores + "2\n\n" + errores + "1\n\n").stream().distinct().collect(Collectors.toList()));
+	}
+
+	//De cada linea que tiene un mensaje o espera un dato se miran los colores de sus trozos, en orden y con una letra para cada uno:
+	//'B' blanco brillante, 'b' blanco, 'c' cian, 'r' rojo, 's' rojo subrayado y 'g' el gris del marco, que tambien se mira al empezar cada recuadro:
+	@Test
+	@ResourceLock(Resources.SYSTEM_OUT)
+	void losMenusYLosMensajesTienenSusColores() throws Exception {
+		//Un error en el menu, una partida que ganan las X con los dos errores de casilla, y el menu de idiomas:
+		String pantalla = capturar(() -> UsoTresEnRaya.ejecutarMenu(new Scanner("9\n" + "1\nx\n1\n1\n4\n2\n5\n3\n\n" + "5\n0\n" + "0\n"))).replace(BORRADO, "\n");
+		for(Map.Entry<String, String> color : Map.of(UsoTresEnRaya.BLANCO_BRILLANTE, "B", UsoTresEnRaya.BLANCO, "b", UsoTresEnRaya.CYAN_BRILLANTE, "c", UsoTresEnRaya.ROJO_BRILLANTE, "r",
+				UsoTresEnRaya.ROJO_SUBRAYADO_BRILLANTE, "s", UsoTresEnRaya.NEGRO_BRILLANTE, "g").entrySet()) {
+			pantalla = pantalla.replace(color.getKey(), "<" + color.getValue() + ">");
+		}
+		String colores = buscar("(?<=[\r\n]|^)(<\\w>(?=┌)|│ <[^\r\n│├└]*)", pantalla).stream().map(linea -> linea.replaceAll("<(\\w)>|.", "$1")).collect(Collectors.joining(" "));
+		String opciones = " BcBg BcBg BcBg BcBg BcBg BrBg b ", menu = "g Bg" + opciones, turno = "g Bg bg ", turnoConError = turno + "rg bg ";
+		assertEquals(menu + "g sg" + opciones + turnoConError.repeat(2) + turno.repeat(3) + "g Bg Bg " + menu + "g Bg BcBg BcBg BrBg bg " + menu.trim(), colores);
 	}
 
 	@Test

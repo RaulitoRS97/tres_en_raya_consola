@@ -33,20 +33,6 @@ public class LogicaTresEnRaya {
 	public boolean getMovimientoValido(int posicion) {
 		return tablero[posicion-1] == 0;
 	}
-	//Metodo set para reiniciar el tablero para otra nueva partida:
-	public void setIniciar() {
-		//Limpiamos el tablero:
-		for(int i = 0 ; i < 9 ; i++) {
-			tablero[i]=0;
-		}
-		//Reiniciamos los atributos para controlar las estatregias a seguir segun la evolucion de la partida:
-		numPasoX = 0;
-		numPasoO = 0;
-		primeroX = true;
-		primeroO = true;
-		//Inicializamos el turno:
-		turno = 1;
-	}
 	//Metodo get que devuelve un booleano utilizado para comprobar si gana el jugador pasado por parametro gana o pierde:
 	//[TRUE = JUGADOR GANA, FALSE = JUGADOR NO GANA]
 	public boolean getGanaJugador(int jugador) {

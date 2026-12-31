@@ -1,11 +1,9 @@
 package tres_en_raya_consola;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -44,21 +42,6 @@ class LogicaTresEnRayaTest {
 		assertEquals(472, partidas.size());
 		assertEquals(456, ganadasPor(1, partidas).size());
 		assertEquals(570883521, partidas.hashCode());
-	}
-
-	//Una partida se puede abandonar a medias, y la siguiente no debe heredar nada de ella, tampoco la estrategia de la IA:
-	@Test
-	void alReiniciarQuedaIgualQueUnJuegoNuevo() throws Exception {
-		LogicaTresEnRaya nuevo = new LogicaTresEnRaya(), reiniciado = new LogicaTresEnRaya();
-		//Con estos tres movimientos cambian todos los atributos:
-		reiniciado.setMueveJugador(1, 1);
-		reiniciado.setMueveOrdenador(2, 1);
-		reiniciado.setMueveOrdenador(1, 2);
-		reiniciado.setIniciar();
-		for(Field atributo : LogicaTresEnRaya.class.getDeclaredFields()) {
-			atributo.setAccessible(true);
-			assertArrayEquals(new Object[] {atributo.get(nuevo)}, new Object[] {atributo.get(reiniciado)}, atributo.getName());
-		}
 	}
 
 	//Los codigos de color no ocupan sitio en la pantalla, asi que no deben contar al calcular los espacios:

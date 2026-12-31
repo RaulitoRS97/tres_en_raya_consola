@@ -18,10 +18,10 @@ public class UsoTresEnRaya {
 	private static final String VERSION = ResourceBundle.getBundle(UsoTresEnRaya.class.getPackageName() + ".version").getString("version");
 	//String para parametrizar el idioma de los textos externalizados (por defecto es español):
 	private static String idioma="ES.";
-	//Tablero del juego:
-	private static LogicaTresEnRaya miJuego = new LogicaTresEnRaya();		//Creamos un objeto de la clase LogicaTresEnRaya.
 	//Separador de interfaz que se va a usar:
 	private static final String separadorInterfaz ="──────────────────────────────────────────────────────────";
+	//Lineas del marco de la interfaz, sin su color, que es NEGRO_BRILLANTE y se queda puesto despues de cada linea de texto:
+	private static final String MARCO_SUPERIOR="┌"+separadorInterfaz+"┐", MARCO_MEDIO="├"+separadorInterfaz+"┤", MARCO_INFERIOR="└"+separadorInterfaz+"┘";
 	//Metodo principal:
 	public static void main(String[] args) {
 		//Activamos los codigos ANSI en la consola (necesario en Windows 10 y 11), y al terminar el programa la dejamos como estaba:
@@ -43,295 +43,147 @@ public class UsoTresEnRaya {
 	}
 	//Metodo estatico que mostrara el menu y ejecutara la opcion elegida por el usuario hasta que decida salir:
 	static void ejecutarMenu(Scanner in) {
+		//Claves de las opciones del menu, cada una en la posicion de su numero, que es el mismo del 'switch':
+		String[] opciones = {"UsoTresEnRaya.consola.menu.mensajeOpc0", "UsoTresEnRaya.consola.menu.mensajeOpc1", "UsoTresEnRaya.consola.menu.mensajeOpc2",
+							"UsoTresEnRaya.consola.menu.mensajeOpc3", "UsoTresEnRaya.consola.menu.mensajeOpc4", "UsoTresEnRaya.consola.menu.mensajeOpc5"};
 		int opc;		//Variable que contendra la opcion elegida por el usuario referente al menu.
-		boolean abandonada;		//Variable que indicara si el usuario ha abandonado la partida.
 		//Bucle 'do While' que se mantendra iterando hasta que el usuario elija la opcion '0'.
 		do {
-			abandonada=false;
-			opc=menu(in);	//Llamamos al menu para recoger la opcion elegida por el usuario.
+			opc=menu(in, opciones, "UsoTresEnRaya.consola.menu.error.opcionNoValida", false);
 			borrarConsola();
-			//La opcion 1 del menu es para que jueguen JugadorX vs JugadorO:	(Empiezan las X)
-			if(opc == 1) {
-				abandonada=opcP1vsP2(in);
+			switch(opc) {
+				case 1 -> jugarPartida(in, false, false);	//JugadorX vs JugadorO.
+				case 2 -> jugarPartida(in, false, true);	//JugadorX vs IAO.
+				case 3 -> jugarPartida(in, true, false);	//IAX vs JugadorO.
+				case 4 -> jugarPartida(in, true, true);		//IAX vs IAO.
+				case 5 -> menuIdiomas(in);
 			}
-			//La opcion 2 del menu es para que jueguen JugadorX vs IAO:		(Empiezan las X)
-			else if(opc == 2) {
-				abandonada=opcP1vsIA2(in);
-			}
-			//La opcion 3 del menu es para que jueguen IAX vs JugadorO:		(Empiezan las X)
-			else if(opc == 3) {
-				abandonada=opcIA1vsP2(in);
-			}
-			//La opcion 4 del menu es para que jueguen IAX vs IAO:		(Empiezan las X)
-			else if(opc == 4) {
-				abandonada=opcIA1vsIA2(in);
-			}
-			//La opcion 5 del menu es para cambiar de idioma:
-			else if(opc==5) {	//Pasamos a llevar al submenu de idiomas para realizar un cambio de idioma.
-				int opc2;	//Variable que contendra la opcion elegida por el usuario referente al menu.
-				System.out.println(NEGRO_BRILLANTE+"┌"+separadorInterfaz+"┐");
-				opc2=menuIdiomas(in);	//Obtenemos la opcion elegida por el usuario.
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				//Cambiamos el idioma antes de mostrar el mensaje, para que salga ya en el idioma elegido:
-				if(opc2==1) {idioma="ES.";}
-				else if(opc2==2) {idioma="EN.";}
-				if(opc2!=0) {
-					System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.main.opc11.idiomaElegido"), 0));
-					System.out.println("├"+separadorInterfaz+"┤");
-					System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.main.mensajeContinuar"), 0));
-					System.out.println("└"+separadorInterfaz+"┘");in.nextLine();
-				}
-				borrarConsola();
-			}
-			//Siempre que se haya jugado una partida, se reiniciara el tablero y se borrara la consola. Si no se ha abandonado, antes se mostrara el siguiente mensaje:
-			if(opc!=0&&opc!=5) {
-				miJuego.setIniciar();
-				if(!abandonada) {
-					System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.main.mensajeContinuar"), 0));
-					System.out.println("└"+separadorInterfaz+"┘");
-					in.nextLine();
-				}
-				borrarConsola();
-			}
+			if(opc!=0) {borrarConsola();}
 		}while(opc!=0);
 	}
-	//Metodo estatico que mostrara un menu para recoger y devolver la opcion elegida por el usuario:
-	//Recibe como parametros un escaner, un booleano indicando si se debe dibujar union o no, y el separador de interfaz que se utilizara.
-	static int menuIdiomas(Scanner in) {
+	//Metodo estatico que mostrara un menu para recoger y devolver la opcion elegida por el usuario. Lo usan el menu principal y el de idiomas.
+	//Recibe las claves de las opciones, cada una en la posicion de su numero, la clave del error, y si hay que separar con una raya la opcion '0', que sale la ultima:
+	private static int menu(Scanner in, String[] opciones, String claveError, boolean separarSalida) {
 		//Strings para guardar el texto procesado a mostrar e imprimirlo del tiron y asi que no se vea el cursor moverse como locooo:
 		String cuerpo = "", cabeceraError = "";
-		int opc = -1;		//Variable opcion que guardara el valor de la opcion elegida.
-		String aux="";		//String auxiliar para leer los datos con el y luego castear a entero.
-		//Procesamos el texto a mostrar:
-		cuerpo+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menuIdiomas.mensajeOpc1.0")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menuIdiomas.mensajeOpc1.1")+BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menuIdiomas.mensajeOpc1.2"), 0)+"\r\n";
-		cuerpo+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menuIdiomas.mensajeOpc2.0")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menuIdiomas.mensajeOpc2.1")+BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menuIdiomas.mensajeOpc2.2"), 0)+"\r\n";
-		cuerpo+="├"+separadorInterfaz+"┤\r\n";
-		cuerpo+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menuIdiomas.mensajeOpc0.0")+ROJO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menuIdiomas.mensajeOpc0.1")+BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menuIdiomas.mensajeOpc0.2"), 0)+"\r\n";
-		cuerpo+= ("├"+separadorInterfaz+"┤\r\n│ "+BLANCO);
-		cabeceraError+=(NEGRO_BRILLANTE+"┌"+separadorInterfaz+"┐\r\n");
-		cabeceraError+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, ROJO_SUBRAYADO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menuIdiomas.error.opcionNoValida"), 0)+"\r\n";
-		cabeceraError+=("├"+separadorInterfaz+"┤\r\n");
-		System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menuIdiomas.mensajeIntroducirDatos"), 0));
-		System.out.println("├"+separadorInterfaz+"┤");
-		//Controlamos la opcion elegida por el usuario:
+		int opc;		//Variable opcion que guardara el valor de la opcion elegida, o un -1 si no es valida.
+		for(int i = 1 ; i < opciones.length ; i++) {
+			cuerpo+=calcularLinea(BLANCO_BRILLANTE+"("+CYAN_BRILLANTE+i+BLANCO_BRILLANTE+") "+getTexto(opciones[i]))+"\r\n";
+		}
+		if(separarSalida) {cuerpo+=MARCO_MEDIO+"\r\n";}
+		cuerpo+=calcularLinea(BLANCO_BRILLANTE+"("+ROJO_BRILLANTE+0+BLANCO_BRILLANTE+") "+getTexto(opciones[0]))+"\r\n";
+		cuerpo+=MARCO_MEDIO+"\r\n│ "+BLANCO;
+		cabeceraError+=NEGRO_BRILLANTE+MARCO_SUPERIOR+"\r\n";
+		cabeceraError+=calcularLinea(ROJO_SUBRAYADO_BRILLANTE+getTexto(claveError))+"\r\n";
+		cabeceraError+=MARCO_MEDIO+"\r\n";
+		System.out.println(NEGRO_BRILLANTE+MARCO_SUPERIOR);
+		System.out.println(calcularLinea(BLANCO_BRILLANTE+getTexto("UsoTresEnRaya.consola.menu.mensajeIntroducirDatos")));
+		System.out.println(MARCO_MEDIO);
 		do {
 			System.out.print(cuerpo);
-			aux=leerDato(in);	//La primera vez leemos en 'aux'.
-			try {	//Intentamos castear a 'aux' a entero, y si no lo conseguimos controlamos la excepcion:
-				opc=Integer.parseInt(aux);
-				if(opc<0||opc>2) {	//Si 'opc' no esta en el valor indicado mostramos mensaje de error:
-					borrarConsola();
-					System.out.print(cabeceraError);
-				}
-			}catch(NumberFormatException n) {	//Mostramos mensaje de error cuando se captura la excepcion:
+			opc=leerNumero(in, opciones.length-1);
+			if(opc == -1) {	//Si no es valida, borramos y mostramos el error en lugar del titulo:
 				borrarConsola();
 				System.out.print(cabeceraError);
 			}
-		}while(opc<0||opc>2);
-		return opc;	//Devolvemos el valor de 'opc'.
+		}while(opc == -1);
+		return opc;
 	}
-	//Metodo estatico que ejecutara la opcion numero 4 del menu, es decir IA X vs IA O. Devuelve true si se abandona la partida:
-	public static boolean opcIA1vsIA2(Scanner in) {
+	//Metodo estatico que mostrara el menu de idiomas, y si se elige uno pasara a usarlo:
+	private static void menuIdiomas(Scanner in) {
+		String[] opciones = {"UsoTresEnRaya.consola.menuIdiomas.mensajeOpc0", "UsoTresEnRaya.consola.menuIdiomas.mensajeOpc1", "UsoTresEnRaya.consola.menuIdiomas.mensajeOpc2"};
+		int opc = menu(in, opciones, "UsoTresEnRaya.consola.menuIdiomas.error.opcionNoValida", true);
+		System.out.println(NEGRO_BRILLANTE+MARCO_MEDIO);
+		if(opc!=0) {
+			//Cambiamos el idioma antes de mostrar el mensaje, para que salga ya en el idioma elegido:
+			idioma = opc == 1 ? "ES." : "EN.";
+			System.out.println(calcularLinea(BLANCO_BRILLANTE+getTexto("UsoTresEnRaya.consola.menuIdiomas.idiomaElegido")));
+			esperarEnter(in);
+		}
+	}
+	//Metodo estatico que jugara una partida entera, hasta que termine o el usuario la abandone con un '0'.
+	//Recibe si la IA mueve las X y si mueve las O. Las X son el jugador 1 y empiezan siempre, y las O son el jugador 2:
+	private static void jugarPartida(Scanner in, boolean iaX, boolean iaO) {
+		LogicaTresEnRaya miJuego = new LogicaTresEnRaya();		//Cada partida tiene su propio tablero.
+		boolean terminada = false;		//Variable que indicara si ha ganado alguien o no quedan movimientos.
 		borrarConsola();
 		miJuego.getDibujaTablero(separadorInterfaz, idioma);
-		//Mostramos un mensaje para que la IA 1 introduzca la posicion en la que desea colocar su ficha:
-		do {
-			System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-			System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsIA2.mensaje.mueve.IAX"), 0));
-			System.out.println("└"+separadorInterfaz+"┘");
-			if(in.nextLine().trim().equals("0")) {return true;}
-			miJuego.setMueveOrdenador(1, 2);
+		//En cada vuelta mueve un jugador. Con '3-jugador' se obtiene el contrario, que es al que le toca en la siguiente:
+		for(int jugador = 1 ; !terminada ; jugador = 3-jugador) {
+			boolean mueveIA = jugador == 1 ? iaX : iaO;
+			String ficha = jugador == 1 ? "X" : "O";
+			//La IA mueve cuando el usuario pulsa enter, y al jugador se le pide la posicion:
+			if(mueveIA) {
+				mostrarMensaje("UsoTresEnRaya.consola.jugarPartida.mensaje.mueve.IA", ficha);
+				System.out.println(MARCO_INFERIOR);
+				if(in.nextLine().trim().equals("0")) {return;}
+				miJuego.setMueveOrdenador(jugador, 3-jugador);
+			}
+			else {
+				mostrarMensaje("UsoTresEnRaya.consola.jugarPartida.mensaje.mueve.jugador", ficha);
+				int pos = recogerPosicion(in, miJuego);
+				if(pos == 0) {return;}
+				miJuego.setMueveJugador(pos, jugador);
+			}
 			borrarConsola();
 			miJuego.getDibujaTablero(separadorInterfaz, idioma);
-			//Utilizamos el metodo "getGanaJugador" para comprobar si hay victoria de la IA X y si es asi mostramos un mensaje:
-			if(miJuego.getGanaJugador(1)) {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsIA2.mensaje.gana.IAX"), 0));
-				System.out.println("├"+separadorInterfaz+"┤");
+			//Solo puede haber ganado el que acaba de mover. El mensaje del final depende tambien de quienes juegan:
+			boolean gana = miJuego.getGanaJugador(jugador);
+			terminada = gana || !miJuego.getQuedanMovimientos();
+			if(gana) {
+				if(!mueveIA) {mostrarMensaje("UsoTresEnRaya.consola.jugarPartida.mensaje.gana.jugador", ficha);}
+				else if(iaX && iaO) {mostrarMensaje("UsoTresEnRaya.consola.jugarPartida.mensaje.gana.IA", ficha);}
+				else {mostrarMensaje("UsoTresEnRaya.consola.jugarPartida.mensaje.pierde.jugador", ficha);}
 			}
-			//Comprobamos con el metodo "getQuedanMovimientos" del objeto "mijuego" si quedan movimientos y si no quedan mostramos mensaje de empate:
-			else if(!miJuego.getQuedanMovimientos()) {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsIA2.mensaje.empate"), 0));
-				System.out.println("├"+separadorInterfaz+"┤");
+			else if(terminada) {
+				if(iaX && iaO) {mostrarMensaje("UsoTresEnRaya.consola.jugarPartida.mensaje.empate.entreIA", ficha);}
+				else if(iaX || iaO) {mostrarMensaje("UsoTresEnRaya.consola.jugarPartida.mensaje.empate.contraIA", ficha);}
+				else {mostrarMensaje("UsoTresEnRaya.consola.jugarPartida.mensaje.empate.jugadores", ficha);}
 			}
-			//Sino, pasara a jugar la IA de las O:
-			else {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsIA2.mensaje.mueve.IAO"), 0));
-				System.out.println("└"+separadorInterfaz+"┘");
-				if(in.nextLine().trim().equals("0")) {return true;}
-				miJuego.setMueveOrdenador(2, 1);
-				borrarConsola();
-				miJuego.getDibujaTablero(separadorInterfaz, idioma);
-				//Utilizamos el metodo "getGanaJugador" para comprobar si hay victoria de la IA O y si es asi mostramos un mensaje:
-				if(miJuego.getGanaJugador(2)) {
-					System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-					System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsIA2.mensaje.gana.IAO"), 0));
-					System.out.println("├"+separadorInterfaz+"┤");
-				}
-				//Comprobamos con el metodo "getQuedanMovimientos" del objeto "mijuego" si quedan movimientos y si no quedan mostramos mensaje de empate:
-				else if(!miJuego.getQuedanMovimientos()) {
-					System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-					System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsIA2.mensaje.empate"), 0));
-					System.out.println("├"+separadorInterfaz+"┤");
-				}
-			}
-		}while(!(miJuego.getGanaJugador(1)) && !(miJuego.getGanaJugador(2)) && miJuego.getQuedanMovimientos());
-		return false;
+		}
+		esperarEnter(in);
 	}
-	//Metodo estatico que ejecutara la opcion numero 3 del menu, es decir IA X vs Jugador O. Devuelve true si se abandona la partida:
-	public static boolean opcIA1vsP2(Scanner in) {
-		int pos = -1;			//Variable que contendra la posicion elegida por el jugador.
-		borrarConsola();
-		miJuego.getDibujaTablero(separadorInterfaz, idioma);
-		//Mostramos un mensaje para que la IA 1 introduzca la posicion en la que desea colocar su ficha:
-		do {
-			System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-			System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsP2.mensaje.mueve.IAX"), 0));
-			System.out.println("└"+separadorInterfaz+"┘");
-			if(in.nextLine().trim().equals("0")) {return true;}
-			miJuego.setMueveOrdenador(1, 2);
-			borrarConsola();
-			miJuego.getDibujaTablero(separadorInterfaz, idioma);
-			//Utilizamos el metodo "getGanaJugador" para comprobar si hay victoria de la IA X y si es asi mostramos un mensaje:
-			if(miJuego.getGanaJugador(1)) {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsP2.mensaje.gana.IAX"), 0));
-				System.out.println("├"+separadorInterfaz+"┤");
-			}
-			//Comprobamos con el metodo "getQuedanMovimientos" del objeto "mijuego" si quedan movimientos y si no quedan mostramos mensaje de empate:
-			else if(!miJuego.getQuedanMovimientos()) {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsP2.mensaje.empate"), 0));
-				System.out.println("├"+separadorInterfaz+"┤");
-			}
-			//Sino, pasara a jugar el jugador las O:
-			else {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsP2.mensaje.mueve.JO"), 0));
-				pos = recogerPosicion(in);
-				if(pos == 0) {return true;}
-				miJuego.setMueveJugador(pos, 2);
-				borrarConsola();
-				miJuego.getDibujaTablero(separadorInterfaz, idioma);
-				//Utilizamos el metodo "getGanaJugador" para comprobar si hay victoria del jugador O y si es asi mostramos un mensaje:
-				if(miJuego.getGanaJugador(2)) {
-					System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-					System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsP2.mensaje.gana.JO"), 0));
-					System.out.println("├"+separadorInterfaz+"┤");
-				}
-				//Comprobamos con el metodo "getQuedanMovimientos" del objeto "mijuego" si quedan movimientos y si no quedan mostramos mensaje de empate:
-				else if(!miJuego.getQuedanMovimientos()) {
-					System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-					System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcIA1vsP2.mensaje.empate"), 0));
-					System.out.println("├"+separadorInterfaz+"┤");
-				}
-			}
-		}while(!(miJuego.getGanaJugador(1)) && !(miJuego.getGanaJugador(2)) && miJuego.getQuedanMovimientos());
-		return false;
+	//Metodo estatico que mostrara debajo del tablero el mensaje de la clave recibida. Si lleva un '%s', se cambia por la ficha:
+	private static void mostrarMensaje(String clave, String ficha) {
+		System.out.println(NEGRO_BRILLANTE+MARCO_MEDIO);
+		System.out.println(calcularLinea(BLANCO_BRILLANTE+getTexto(clave).replace("%s", ficha)));
 	}
-	//Metodo estatico que ejecutara la opcion numero 2 del menu, es decir Jugador X vs IA O. Devuelve true si se abandona la partida:
-	public static boolean opcP1vsIA2(Scanner in) {
-		int pos = -1;			//Variable que contendra la posicion elegida por el jugador.
-		borrarConsola();
-		miJuego.getDibujaTablero(separadorInterfaz, idioma);
-		//Mostramos un mensaje para que el jugador 1 introduzca la posicion en la que desea colocar su ficha:
-		do {
-			System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-			System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsIA2.mensaje.mueve.JX"), 0));
-			pos = recogerPosicion(in);
-			if(pos == 0) {return true;}
-			miJuego.setMueveJugador(pos, 1);
-			borrarConsola();
-			miJuego.getDibujaTablero(separadorInterfaz, idioma);
-			//Utilizamos el metodo "getGanaJugador" para comprobar si hay victoria del jugador X y si es asi mostramos un mensaje:
-			if(miJuego.getGanaJugador(1)) {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsIA2.mensaje.gana.JX"), 0));
-				System.out.println("├"+separadorInterfaz+"┤");
-			}
-			//Comprobamos con el metodo "getQuedanMovimientos" del objeto "mijuego" si quedan movimientos y si no quedan mostramos mensaje de empate:
-			else if(!miJuego.getQuedanMovimientos()) {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsIA2.mensaje.empate"), 0));
-				System.out.println("├"+separadorInterfaz+"┤");
-			}
-			//Sino, pasara a jugar la IA de las O:
-			else {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsIA2.mensaje.mueve.IAO"), 0));
-				System.out.println("└"+separadorInterfaz+"┘");
-				if(in.nextLine().trim().equals("0")) {return true;}
-				miJuego.setMueveOrdenador(2, 1);
-				borrarConsola();
-				miJuego.getDibujaTablero(separadorInterfaz, idioma);
-				//Utilizamos el metodo "getGanaJugador" para comprobar si hay victoria de la IA O y si es asi mostramos un mensaje:
-				if(miJuego.getGanaJugador(2)) {
-					System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-					System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsIA2.mensaje.gana.IAO"), 0));
-					System.out.println("├"+separadorInterfaz+"┤");
-				}
-				//Comprobamos con el metodo "getQuedanMovimientos" del objeto "mijuego" si quedan movimientos y si no quedan mostramos mensaje de empate:
-				else if(!miJuego.getQuedanMovimientos()) {
-					System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-					System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsIA2.mensaje.empate"), 0));
-					System.out.println("├"+separadorInterfaz+"┤");
-				}
-			}
-		}while(!(miJuego.getGanaJugador(1)) && !(miJuego.getGanaJugador(2)) && miJuego.getQuedanMovimientos());
-		return false;
+	//Metodo estatico que mostrara el mensaje de continuar, cerrara el recuadro y esperara a que el usuario pulse enter:
+	private static void esperarEnter(Scanner in) {
+		System.out.println(MARCO_MEDIO);
+		System.out.println(calcularLinea(BLANCO_BRILLANTE+getTexto("UsoTresEnRaya.consola.esperarEnter.mensajeContinuar")));
+		System.out.println(MARCO_INFERIOR);
+		in.nextLine();
 	}
-	//Metodo estatico que ejecutara la opcion numero 1 del menu, es decir Jugador X vs Jugador O. Devuelve true si se abandona la partida:
-	public static boolean opcP1vsP2(Scanner in) {
-		int pos = -1;			//Variable que contendra la posicion elegida por el jugador.
-		borrarConsola();
-		miJuego.getDibujaTablero(separadorInterfaz, idioma);
-		//Mostramos un mensaje para que el jugador 1 introduzca la posicion en la que desea colocar su ficha:
+	//Metodo estatico que recogera la posicion elegida por el usuario, que sera una casilla libre, o un 0 si quiere abandonar la partida:
+	private static int recogerPosicion(Scanner in, LogicaTresEnRaya miJuego) {
+		int pos;		//Variable que contendra la posicion elegida, o un -1 si hay que volver a pedirla.
+		System.out.print(MARCO_MEDIO+"\n│ "+BLANCO);
 		do {
-			System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-			System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsP2.mensaje.mueve.JX"), 0));
-			pos = recogerPosicion(in);
-			if(pos == 0) {return true;}
-			miJuego.setMueveJugador(pos, 1);
-			borrarConsola();
-			miJuego.getDibujaTablero(separadorInterfaz, idioma);
-			//Utilizamos el metodo "getGanaJugador" para comprobar si hay victoria del jugador X y si es asi mostramos un mensaje:
-			if(miJuego.getGanaJugador(1)) {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsP2.mensaje.gana.JX"), 0));
-				System.out.println("├"+separadorInterfaz+"┤");
+			pos = leerNumero(in, 9);
+			if(pos == -1) {mostrarErrorPosicion("UsoTresEnRaya.consola.recogerPosicion.mensaje.error.valorNoValido");}
+			else if(pos != 0 && !miJuego.getMovimientoValido(pos)) {	//Si la casilla ya tiene una ficha mostramos su propio mensaje de error:
+				mostrarErrorPosicion("UsoTresEnRaya.consola.recogerPosicion.mensaje.error.casillaOcupada");
+				pos = -1;
 			}
-			//Comprobamos con el metodo "getQuedanMovimientos" del objeto "mijuego" si quedan movimientos y si no quedan mostramos mensaje de empate:
-			else if(!miJuego.getQuedanMovimientos()) {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsP2.mensaje.empate"), 0));
-				System.out.println("├"+separadorInterfaz+"┤");
-			}
-			//Sino, pasara a jugar el jugador de las O:
-			else {
-				System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-				System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsP2.mensaje.mueve.JO"), 0));
-				pos = recogerPosicion(in);
-				if(pos == 0) {return true;}
-				miJuego.setMueveJugador(pos, 2);
-				borrarConsola();
-				miJuego.getDibujaTablero(separadorInterfaz, idioma);
-				//Utilizamos el metodo "getGanaJugador" para comprobar si hay victoria del jugador O y si es asi mostramos un mensaje:
-				if(miJuego.getGanaJugador(2)) {
-					System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-					System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsP2.mensaje.gana.JO"), 0));
-					System.out.println("├"+separadorInterfaz+"┤");
-				}
-				//Comprobamos con el metodo "getQuedanMovimientos" del objeto "mijuego" si quedan movimientos y si no quedan mostramos mensaje de empate:
-				else if(!miJuego.getQuedanMovimientos()) {
-					System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-					System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.opcP1vsP2.mensaje.empate"), 0));
-					System.out.println("├"+separadorInterfaz+"┤");
-				}
-			}
-		}while(!(miJuego.getGanaJugador(1)) && !(miJuego.getGanaJugador(2)) && miJuego.getQuedanMovimientos());
-		return false;
+		}while(pos == -1);
+		System.out.println(NEGRO_BRILLANTE+MARCO_INFERIOR);
+		return pos;
+	}
+	//Metodo estatico que mostrara el error de la clave recibida al recoger la posicion, y dejara la consola lista para volver a introducirla:
+	private static void mostrarErrorPosicion(String clave) {
+		System.out.println(NEGRO_BRILLANTE+MARCO_MEDIO);
+		System.out.println(calcularLinea(ROJO_BRILLANTE+getTexto(clave)));
+		System.out.print(MARCO_MEDIO+"\n│ "+BLANCO);
+	}
+	//Metodo estatico que lee un numero entre el 0 y el maximo recibido. Si lo que escribe el usuario no vale devuelve -1:
+	private static int leerNumero(Scanner in, int maximo) {
+		try {	//Intentamos castear el dato a entero, y si no lo conseguimos controlamos la excepcion:
+			int numero = Integer.parseInt(leerDato(in));
+			return numero >= 0 && numero <= maximo ? numero : -1;
+		}catch(NumberFormatException n) {
+			return -1;
+		}
 	}
 	//Metodo estatico que lee lo que escriba el usuario. Los enter de mas no cuentan como dato, simplemente se vuelve a esperar:
 	static String leerDato(Scanner in) {
@@ -342,73 +194,13 @@ public class UsoTresEnRaya {
 		}
 		return dato;
 	}
-	//Metodo estatico que mostrara un mensaje para recoger la posicion elegida por el usuario, o un 0 si quiere abandonar la partida:
-	public static int recogerPosicion(Scanner in) {
-		//Variables necesarias para la obtencion de la posicion:
-		String aux = "";
-		int pos = -1;
-		//Pedimos la posicion y controlamos la entrada de datos:
-		System.out.print  ("├"+separadorInterfaz+"┤\n│ "+BLANCO);
-		do {
-			aux = leerDato(in);
-			try {	//Intentamos castear a 'aux' a entero, y si no lo conseguimos controlamos la excepcion:
-				pos = Integer.parseInt(aux);
-				if(pos < 0 || pos > 9) {	//Si 'pos' no esta en el valor indicado mostramos mensaje de error:
-					mostrarErrorPosicion("UsoTresEnRaya.consola.recogerPosicion.mensaje.error.valorNoValido");
-				}
-				else if(pos != 0 && !(miJuego.getMovimientoValido(pos))) {	//Si la casilla ya tiene una ficha mostramos su propio mensaje de error:
-					mostrarErrorPosicion("UsoTresEnRaya.consola.recogerPosicion.mensaje.error.casillaOcupada");
-				}
-			}catch(NumberFormatException n) {	//Mostramos mensaje de error cuando se captura la excepcion:
-				mostrarErrorPosicion("UsoTresEnRaya.consola.recogerPosicion.mensaje.error.valorNoValido");
-			}
-		}while(pos < 0 || pos > 9 || (pos != 0 && !(miJuego.getMovimientoValido(pos))));
-		System.out.println(NEGRO_BRILLANTE+"└"+separadorInterfaz+"┘");
-		//Retornamos la posicion:
-		return pos;
+	//Metodo estatico que devuelve el texto de la clave recibida, en el idioma elegido:
+	private static String getTexto(String clave) {
+		return Messages.getString(idioma+clave);
 	}
-	//Metodo estatico que mostrara el error de la clave recibida al recoger la posicion, y dejara la consola lista para volver a introducirla:
-	private static void mostrarErrorPosicion(String clave) {
-		System.out.println(NEGRO_BRILLANTE+"├"+separadorInterfaz+"┤");
-		System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, ROJO_BRILLANTE+Messages.getString(idioma+clave), 0));
-		System.out.print  ("├"+separadorInterfaz+"┤\n│ "+BLANCO);
-	}
-	//Metodo estatico que mostrara un menu para recoger y devolver la opcion elegida por el usuario:
-	public static int menu(Scanner in) {
-		//Strings para guardar el texto procesado a mostrar e imprimirlo del tiron y asi que no se vea el cursor moverse como locooo:
-		String cuerpo = "", cabeceraError = "";
-		int opc = -1;		//Variable opcion que guardara el valor de la opcion elegida.
-		String aux="";		//String auxiliar para leer los datos con el y luego castear a entero.
-		cuerpo+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc1.0")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc1.1")+BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc1.2"), 0)+"\r\n";
-		cuerpo+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc2.0")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc2.1")+BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc2.2"), 0)+"\r\n";
-		cuerpo+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc3.0")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc3.1")+BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc3.2"), 0)+"\r\n";
-		cuerpo+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc4.0")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc4.1")+BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc4.2"), 0)+"\r\n";
-		cuerpo+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc5.0")+CYAN_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc5.1")+BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc5.2"), 0)+"\r\n";
-		cuerpo+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc0.0")+ROJO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc0.1")+BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeOpc0.2"), 0)+"\r\n";
-		cuerpo+=  ("├"+separadorInterfaz+"┤\r\n│ "+BLANCO);
-		cabeceraError+=(NEGRO_BRILLANTE+"┌"+separadorInterfaz+"┐\r\n");
-		cabeceraError+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, ROJO_SUBRAYADO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.error.opcionNoValida"), 0)+"\r\n";
-		cabeceraError+=("├"+separadorInterfaz+"┤\r\n");
-		//Procesamos el texto a mostrar:
-		System.out.println(NEGRO_BRILLANTE+"┌"+separadorInterfaz+"┐");
-		System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.menu.mensajeIntroducirDatos"), 0));
-		System.out.println("├"+separadorInterfaz+"┤");
-		//Con un bucle 'do While' controlamos la opcion elegida por el usuario:
-		do {
-			System.out.print(cuerpo);
-			aux=leerDato(in);	//La primera vez leemos en 'aux'.
-			try {	//Intentamos castear a 'aux' a entero, y si no lo conseguimos controlamos la excepcion:
-				opc=Integer.parseInt(aux);
-				if(opc<0||opc>5) {	//Si 'opc' no esta en el valor indicado mostramos mensaje de error:
-					borrarConsola();
-					System.out.print(cabeceraError);
-				}
-			}catch(NumberFormatException n) {	//Mostramos mensaje de error cuando se captura la excepcion:
-				borrarConsola();
-				System.out.print(cabeceraError);
-			}
-		}while(opc<0||opc>5);
-		return opc;	//Devolvemos el valor de 'opc'.
+	//Metodo estatico que devuelve una linea de la interfaz con el texto recibido alineado a la izquierda:
+	private static String calcularLinea(String texto) {
+		return LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, texto, 0);
 	}
 	//Metodo estatico encargado de imprimir una portada al iniciar el programa con una animacion:
 	static void imprimirPortada() {
@@ -426,14 +218,14 @@ public class UsoTresEnRaya {
 			System.out.print(estados[4]);
 			Thread.sleep(tiempoAnimacion*2);
 		}catch (Exception e) {
-			System.out.println(LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, ROJO_SUBRAYADO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.error"), 0));
+			System.out.println(calcularLinea(ROJO_SUBRAYADO_BRILLANTE+getTexto("UsoTresEnRaya.consola.portada.error")));
 		}
 	}
 	//Metodo estatico que calcula y devuelve la portada entera, para imprimirla del tiron y asi que no se vea el cursor moverse como locooo:
 	//Recibe cuantas X hay que dibujar en la diagonal del tablero, y el color de las X.
 	static String calcularPortada(int fichas, String color) {
-		String portada = NEGRO_BRILLANTE+"┌"+separadorInterfaz+"┐\r\n";
-		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.version")+AMARILLO_BRILLANTE+VERSION, 1)+"\r\n";
+		String portada = NEGRO_BRILLANTE+MARCO_SUPERIOR+"\r\n";
+		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+getTexto("UsoTresEnRaya.consola.portada.version")+AMARILLO_BRILLANTE+VERSION, 1)+"\r\n";
 		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.BORDE_SUPERIOR, 1)+"\r\n";
 		for(int fila = 0 ; fila < 3 ; fila++) {
 			portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.LINEA_VACIA, 1)+"\r\n";
@@ -452,8 +244,8 @@ public class UsoTresEnRaya {
 		}
 		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Dibujos.BORDE_INFERIOR, 1)+"\r\n";
 		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, "", 1)+"\r\n";
-		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.1")+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.2")+BLANCO+"   │   "+AMARILLO_BRILLANTE+Messages.getString(idioma+"UsoTresEnRaya.consola.portada.autor.3"), 1)+"\r\n";
-		return portada+"└"+separadorInterfaz+"┘\r\n";
+		portada+=LogicaTresEnRaya.calcularMensajesInterfaz(separadorInterfaz, BLANCO+getTexto("UsoTresEnRaya.consola.portada.autor.1")+AMARILLO_BRILLANTE+getTexto("UsoTresEnRaya.consola.portada.autor.2")+BLANCO+"   │   "+AMARILLO_BRILLANTE+getTexto("UsoTresEnRaya.consola.portada.autor.3"), 1)+"\r\n";
+		return portada+MARCO_INFERIOR+"\r\n";
 	}
 	//Metodo estatico encargado de borrar la consola con codigos ANSI, igual en todos los sistemas operativos:
 	static void borrarConsola() {
